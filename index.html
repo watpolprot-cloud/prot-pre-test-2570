@@ -426,7 +426,7 @@
   .field .go svg{width:16px;height:16px;flex:none;transition:transform .2s ease}
   a.field:hover .go svg{transform:translateX(3px)}
 
-  /* แกลเลอรีภาพบรรยากาศ: แต่ละช่องเปลี่ยนภาพเอง (จางซ้อน + ซูมช้า) แตะเพื่อดูภาพถัดไป */
+  /* แกลเลอรีภาพบรรยากาศ: แต่ละช่องเปลี่ยนภาพเอง (จางซ้อน + ซูมช้า ถ้าเครื่องปิดภาพเคลื่อนไหวจะจางอย่างเดียว) แตะเพื่อดูภาพถัดไป */
   .gal{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;grid-template-rows:230px 230px;gap:14px}
   .gt{position:relative;display:block;width:100%;height:100%;padding:0;border:0;margin:0;border-radius:20px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow);cursor:pointer;-webkit-tap-highlight-color:transparent}
   .gt:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -515,6 +515,9 @@
     .mq-track{width:auto;overflow-x:auto;overflow-y:hidden;padding:48px 16px 10px;margin-top:-48px;scrollbar-width:thin;scrollbar-color:rgba(247,181,0,.75) transparent}
     .mq-d{display:none}
     .gt img.was{transform:none}
+    /* เครื่องที่ปิดภาพเคลื่อนไหว: ยังเปลี่ยนภาพได้ แต่แค่จางเข้า-ออกช้า ๆ ไม่เลื่อน ไม่ซูม */
+    .rot .st,.gt img{transition:opacity 1.2s ease !important}
+    .rot:not(.on) .st{transform:none}
   }
 </style>
 </head>
@@ -1072,7 +1075,7 @@
     new IntersectionObserver(function(es){ cb(es[0].isIntersecting); }).observe(el);
   }
   [['.stage .crowd', 6200, 2600], ['.field.p .crew', 5200, 3400], ['.field.m .crew', 5200, 6000]].forEach(function(c){
-    var host = document.querySelector(c[0]); if (!host || reduce) return;
+    var host = document.querySelector(c[0]); if (!host) return;
     var sets = host.querySelectorAll('.rot'), i = 0, vis = false;
     if (sets.length < 2) return;
     onScreen(host, function(v){ vis = v; });
@@ -1080,7 +1083,7 @@
       setInterval(function(){
         if (!vis || document.hidden) return;
         sets[i].classList.remove('on'); i = (i + 1) % sets.length; sets[i].classList.add('on');
-      }, c[1]);
+      }, reduce ? c[1] * 1.5 : c[1]);
     }, c[2]);
   });
 
@@ -1117,10 +1120,10 @@
       vis = v;
       if (v) tiles.forEach(function(t){ if (t.offsetParent) load(t._imgs[1]); });
     });
-    if (!reduce) setInterval(function(){
+    setInterval(function(){
       if (!vis || document.hidden) return;
       for (var n = 0; n < tiles.length; n++) { var t = tiles[k]; k = (k + 1) % tiles.length; if (t.offsetParent) { next(t); break; } }
-    }, 1500);
+    }, reduce ? 2600 : 1500);
   })();
 
   // ---------- แถบสมัครติดล่างจอ (มือถือ เมื่อเปิดรับสมัคร) ----------
