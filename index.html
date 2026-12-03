@@ -173,7 +173,8 @@
   .num{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #4a4652, #1d1b22);color:#fff;font:900 italic 20px/1 var(--f-mark);box-shadow:0 0 0 6px var(--bg)}
   .step h3{margin:0 0 4px;font-size:18px;color:var(--accent)}
   .step p{margin:0;font-size:15px;color:var(--muted)}
-  .bank{margin-top:28px;background:var(--night);color:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;position:relative;overflow:hidden}
+  .bank-host{margin-top:112px}
+  .bank{background:var(--night);color:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;position:relative;overflow:hidden}
   .bank:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(247,181,0,.25), transparent 70%);pointer-events:none}
   .bank .hint{color:#cbbde6;font-size:14px}
   .bank .acc{font:900 italic clamp(30px,4.4vw,42px)/1.1 var(--f-mark);color:var(--gold);letter-spacing:1px;margin:4px 0}
@@ -209,7 +210,7 @@
   .hint{color:var(--muted);font-size:14px}
   .err{color:var(--err);margin-top:8px;min-height:1em}
   .dash{display:none}
-  .login-wrap.in{grid-template-columns:minmax(0,1fr)} .login-wrap.in #lkForm,.login-wrap.in #lkInfo{display:none}
+  .login-wrap.in{grid-template-columns:minmax(0,1fr)} .login-wrap.in #lkForm,.login-wrap.in #lkInfo,.login-wrap.in .login-host{display:none}
   .infop h3{margin:0 0 10px;color:var(--accent);font-size:18px} .infop ul{margin:0;padding-left:20px} .infop li{margin:4px 0} .infop .lock{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:14px}
   .who{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
   .who .name{font-size:23px;color:var(--accent);font-weight:700;line-height:1.3}
@@ -304,7 +305,7 @@
   .ec-demo{margin-top:12px;border:1.5px dashed #a35a00;color:#a35a00;border-radius:8px;padding:6px 10px;font-weight:700;text-align:center}
 
   /* ---------- รางวัล ---------- */
-  .awards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .awards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:84px}
   .award{border-radius:20px;padding:24px 26px;display:flex;align-items:center;gap:20px}
   .award .rk{font:900 italic clamp(54px,7vw,80px)/.9 var(--f-mark);letter-spacing:-2px;white-space:nowrap}
   .award .rk small{display:block;font-size:.32em;letter-spacing:1px;margin-bottom:4px}
@@ -312,7 +313,8 @@
   .award.a1{background:var(--night);color:#fff} .award.a1 .rk{color:var(--gold)}
   .award.a2{background:var(--gold);color:var(--gold-ink)} .award.a2 .rk{color:var(--purple)}
 
-  footer{margin-top:72px;background:var(--night);color:#e2d6f5;padding:28px 0 32px;font-size:15px}
+  .foot-crew{position:relative;max-width:1080px;height:118px;margin:40px auto 0;overflow:hidden;--hd:46px}
+  footer{position:relative;background:var(--night);color:#e2d6f5;padding:28px 0 32px;font-size:15px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
   /* แถบสมัครติดล่างจอ (มือถือ เมื่อเปิดรับสมัคร) */
@@ -342,6 +344,60 @@
     .ec{max-width:170mm;border-radius:6mm;padding:8mm}
     .ec-head img{height:22mm}
   }
+
+
+  /* ---------- ภาพนักเรียน (ตัดพื้นหลังและลบชื่อที่ปักบนเสื้อออกแล้ว) ----------
+     วางด้วยตำแหน่งกึ่งกลางใบหน้า: --x --y = จุดกึ่งกลางหน้า · --hd = ความสูงศีรษะ
+     --w --fx --fy ของแต่ละภาพ (หน่วย = ความสูงศีรษะ) */
+  .st{position:absolute;display:block;max-width:none;height:auto;width:calc(var(--w) * var(--hd));left:calc(var(--x) - var(--fx) * var(--hd));top:calc(var(--y) - var(--fy) * var(--hd));pointer-events:none;user-select:none;-webkit-user-drag:none}
+  .s3127{--w:2.147;--fx:0.954;--fy:0.697}
+  .s3136{--w:2.059;--fx:0.966;--fy:0.809}
+  .s3172{--w:2.200;--fx:0.976;--fy:0.711}
+  .s3216{--w:2.018;--fx:1.031;--fy:0.797}
+  .s3228{--w:2.041;--fx:0.935;--fy:0.795}
+  .s3250{--w:2.606;--fx:1.376;--fy:0.640}
+  .s3236{--w:3.247;--fx:1.851;--fy:0.635}
+  .s3192{--w:3.747;--fx:1.739;--fy:0.635}
+  .s3132{--w:2.776;--fx:1.655;--fy:0.656}
+  .s3156{--w:2.276;--fx:1.069;--fy:0.669}
+  .s3175{--w:2.459;--fx:1.269;--fy:0.635}
+  .s3193{--w:3.588;--fx:2.001;--fy:0.635}
+  .s3209{--w:2.512;--fx:1.067;--fy:0.667}
+
+  /* นักเรียนโผล่หลังการ์ด */
+  .pk-host{position:relative}
+  .pk-host > .pk{position:absolute;inset:0;z-index:0;pointer-events:none;clip-path:inset(-240px -80px 4px -80px)}
+  .pk-host > :not(.pk){position:relative;z-index:1}
+
+  /* HERO: นักเรียนโผล่หลังกระดาษคำตอบ */
+  .stage{position:relative;padding-top:172px}
+  .stage .crowd{position:absolute;left:0;right:0;top:0;height:360px;--hd:66px;z-index:1;pointer-events:none}
+  .stage .crowd:before{content:"";position:absolute;left:6%;right:6%;top:0;height:230px;background:radial-gradient(closest-side,rgba(247,181,0,.38),rgba(247,181,0,0))}
+  .stage .sheet{z-index:2}
+
+  /* ใครสมัครได้: นักเรียนในการ์ดสนามสอบ */
+  .field{min-height:206px}
+  .field .fx{position:relative;z-index:2;max-width:56%}
+  .field .crew{position:absolute;right:0;top:0;bottom:0;width:46%;--hd:46px;z-index:1}
+  .field .crew:before{content:"";position:absolute;left:-10%;right:-14%;top:4%;height:92%;border-radius:50%;background:radial-gradient(closest-side,rgba(247,181,0,.30),rgba(247,181,0,0))}
+  .field.m .crew:before{background:radial-gradient(closest-side,rgba(91,45,142,.16),rgba(91,45,142,0))}
+  .field .ghost{display:none}
+
+  /* แถบภาพนักเรียนเลื่อน */
+  .mq{position:relative;width:100vw;margin:64px 0 0 calc(50% - 50vw);background:var(--night);overflow:hidden;padding:92px 0 28px}
+  .mq:before{content:"";position:absolute;inset:0;background:radial-gradient(520px 260px at 12% 100%,rgba(91,45,142,.65),transparent 70%),radial-gradient(520px 260px at 88% 0%,rgba(247,181,0,.22),transparent 70%);pointer-events:none}
+  .mq-bg{position:absolute;left:0;top:20px;white-space:nowrap;font:900 italic 58px/1 var(--f-mark);color:transparent;-webkit-text-stroke:1.4px rgba(217,204,240,.26);letter-spacing:1px;pointer-events:none;animation:mqb 90s linear infinite}
+  .mq-track{position:relative;display:flex;width:max-content;animation:mq 70s linear infinite}
+  .mq:hover .mq-track,.mq:hover .mq-bg{animation-play-state:paused}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  @keyframes mqb{to{transform:translateX(-50%)}}
+  .mq-c{position:relative;flex:none;width:var(--cw);height:150px;margin-right:18px;--hd:52px;clip-path:inset(-170px 0 0 0 round 0 0 22px 22px)}
+  .mq-c:before{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(160deg,#ffd25a,#f7b500)}
+  .mq-c.c2:before{background:linear-gradient(160deg,#7b3fe0,#4b1d8e)}
+  .mq-c.c3:before{background:linear-gradient(160deg,#ff9a3c,#e87700)}
+  .mq-c.c4:before{background:linear-gradient(160deg,#efe8f9,#cdb9ef)}
+  .mq-tag{position:relative;text-align:center;margin-top:18px;color:#cbbde6;font-size:15px}
+  .mq-tag b{color:var(--gold);font-weight:700}
 
   @media (max-width:900px){
     nav a:not(.login){display:none}
@@ -377,9 +433,29 @@
     .bank .go{margin-left:0}
     .award{flex-direction:column;align-items:flex-start;gap:8px}
   }
+
+  @media (max-width:900px){
+    .stage{max-width:520px;padding-top:138px}
+    .stage .crowd{--hd:54px}
+    .rules-host,.login-host,.award-host + .award-host{margin-top:84px}
+  }
+  @media (max-width:520px){
+    .stage{padding-top:122px}
+    .stage .crowd{--hd:46px}
+    .field{min-height:186px;padding:22px 18px}
+    .field .fx{max-width:60%}
+    .field .crew{width:44%;--hd:40px}
+    .field .to{font-size:18px}
+    .mq{padding-top:78px}
+    .mq-c{--hd:44px;height:126px;margin-right:14px}
+    .mq-bg{font-size:44px}
+    .bank-host{margin-top:100px}
+    .foot-crew{--hd:34px;height:90px}
+  }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*:before,*:after{animation:none !important;transition:none !important}
+    .mq{overflow-x:auto}
   }
 </style>
 </head>
@@ -403,13 +479,16 @@
         <a class="btn btn-line" href="#login">เข้าสู่ระบบผู้สมัคร</a>
       </div>
     </div>
-    <div class="sheet" role="group" aria-label="กระดาษคำตอบตัวอย่าง ลองแตะวงกลมเพื่อระบายคำตอบ">
+    <div class="stage">
+      <div class="crowd" aria-hidden="true"><img class="st s3175" style="--x:20%;--y:92px" src="assets/students/s3175.webp" alt="" decoding="async"><img class="st s3209" style="--x:52%;--y:74px" src="assets/students/s3209.webp" alt="" decoding="async"><img class="st s3193" style="--x:83%;--y:96px" src="assets/students/s3193.webp" alt="" decoding="async"></div>
+      <div class="sheet" role="group" aria-label="กระดาษคำตอบตัวอย่าง ลองแตะวงกลมเพื่อระบายคำตอบ">
       <div class="sheet-head">
         <div><strong>กระดาษคำตอบ</strong><span>ระบายด้วยดินสอดำ 2B ให้เต็มวง</span></div>
         <div class="sheet-id" aria-hidden="true"><i>2</i><i>5</i><i>7</i><i>0</i></div>
       </div>
       <div class="omr" id="omr"></div>
       <div class="sheet-foot"><span id="omrHint">แตะวงกลมเพื่อลองระบายคำตอบ</span><span>ระบายแล้ว <b id="omrCount">0</b><span>/10</span></span></div>
+    </div>
     </div>
   </div>
 </div>
@@ -441,10 +520,16 @@
     <h2>ใครสมัครได้</h2>
     <p class="sub">เลือกสนามตามระดับชั้นที่จะสอบเข้า</p>
     <div class="fields">
-      <div class="field p"><span class="ghost" aria-hidden="true">ม.1</span><div class="lv">ป.5–ป.6</div><div class="to">ลองสนามสอบเข้า ม.1</div><div class="cnt" data-g="P"></div></div>
-      <div class="field m"><span class="ghost" aria-hidden="true">ม.4</span><div class="lv">ม.3</div><div class="to">ลองสนามสอบเข้า ม.4</div><div class="cnt" data-g="M"></div></div>
+      <div class="field p"><span class="ghost" aria-hidden="true">ม.1</span><div class="crew" aria-hidden="true"><img class="st s3156" style="--x:30%;--y:66px" src="assets/students/s3156.webp" alt="" loading="lazy" decoding="async"><img class="st s3172" style="--x:74%;--y:76px" src="assets/students/s3172.webp" alt="" loading="lazy" decoding="async"></div><div class="fx"><div class="lv">ป.5–ป.6</div><div class="to">ลองสนามสอบเข้า ม.1</div><div class="cnt" data-g="P"></div></div></div>
+      <div class="field m"><span class="ghost" aria-hidden="true">ม.4</span><div class="crew" aria-hidden="true"><img class="st s3216" style="--x:30%;--y:70px" src="assets/students/s3216.webp" alt="" loading="lazy" decoding="async"><img class="st s3127" style="--x:73%;--y:64px" src="assets/students/s3127.webp" alt="" loading="lazy" decoding="async"></div><div class="fx"><div class="lv">ม.3</div><div class="to">ลองสนามสอบเข้า ม.4</div><div class="cnt" data-g="M"></div></div></div>
     </div>
   </section>
+
+  <div class="mq" aria-hidden="true">
+    <div class="mq-bg">ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · ลองสนามจริง ก่อนสอบจริง · PROT PRE TEST 2570 · </div>
+    <div class="mq-track"><div class="mq-c c1" style="--cw:140px"><img class="st s3175" style="--x:50%;--y:8px" src="assets/students/s3175.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c2" style="--cw:140px"><img class="st s3127" style="--x:50%;--y:8px" src="assets/students/s3127.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c3" style="--cw:175px"><img class="st s3193" style="--x:50%;--y:8px" src="assets/students/s3193.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c4" style="--cw:140px"><img class="st s3136" style="--x:50%;--y:8px" src="assets/students/s3136.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c1" style="--cw:140px"><img class="st s3228" style="--x:50%;--y:8px" src="assets/students/s3228.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c2" style="--cw:140px"><img class="st s3209" style="--x:50%;--y:8px" src="assets/students/s3209.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c3" style="--cw:183px"><img class="st s3192" style="--x:50%;--y:8px" src="assets/students/s3192.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c4" style="--cw:140px"><img class="st s3156" style="--x:50%;--y:8px" src="assets/students/s3156.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c1" style="--cw:140px"><img class="st s3172" style="--x:50%;--y:8px" src="assets/students/s3172.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c2" style="--cw:140px"><img class="st s3132" style="--x:50%;--y:8px" src="assets/students/s3132.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c3" style="--cw:140px"><img class="st s3216" style="--x:50%;--y:8px" src="assets/students/s3216.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c4" style="--cw:140px"><img class="st s3250" style="--x:50%;--y:8px" src="assets/students/s3250.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c1" style="--cw:140px"><img class="st s3175" style="--x:50%;--y:8px" src="assets/students/s3175.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c2" style="--cw:140px"><img class="st s3127" style="--x:50%;--y:8px" src="assets/students/s3127.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c3" style="--cw:175px"><img class="st s3193" style="--x:50%;--y:8px" src="assets/students/s3193.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c4" style="--cw:140px"><img class="st s3136" style="--x:50%;--y:8px" src="assets/students/s3136.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c1" style="--cw:140px"><img class="st s3228" style="--x:50%;--y:8px" src="assets/students/s3228.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c2" style="--cw:140px"><img class="st s3209" style="--x:50%;--y:8px" src="assets/students/s3209.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c3" style="--cw:183px"><img class="st s3192" style="--x:50%;--y:8px" src="assets/students/s3192.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c4" style="--cw:140px"><img class="st s3156" style="--x:50%;--y:8px" src="assets/students/s3156.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c1" style="--cw:140px"><img class="st s3172" style="--x:50%;--y:8px" src="assets/students/s3172.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c2" style="--cw:140px"><img class="st s3132" style="--x:50%;--y:8px" src="assets/students/s3132.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c3" style="--cw:140px"><img class="st s3216" style="--x:50%;--y:8px" src="assets/students/s3216.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-c c4" style="--cw:140px"><img class="st s3250" style="--x:50%;--y:8px" src="assets/students/s3250.webp" alt="" loading="lazy" decoding="async"></div></div>
+    <div class="mq-tag">สนามสอบ <b>โรงเรียนพรตพิทยพยัต</b> · ลองสนามจริง ก่อนสอบจริง</div>
+  </div>
 
   <section id="schedule">
     <h2>กำหนดการ</h2>
@@ -468,6 +553,8 @@
       <div class="step"><span class="num">3</span><h3>แนบสลิป</h3><p>ภาพสลิปต้นฉบับจากแอปธนาคาร <span class="nw">เห็น QR Code ชัด</span></p></div>
       <div class="step"><span class="num">4</span><h3>เข้าสู่ระบบ</h3><p>ด้วยเลขประจำตัวประชาชน<span class="nw">ของผู้สมัคร</span><br>และ<span class="nw">เบอร์โทร</span>ที่ใช้สมัคร</p></div>
     </div>
+    <div class="pk-host bank-host">
+    <div class="pk" aria-hidden="true" style="--hd:54px"><img class="st s3228" style="--x:calc(100% - 96px);--y:-58px" src="assets/students/s3228.webp" alt="" loading="lazy" decoding="async"><img class="st s3156" style="--x:calc(100% - 210px);--y:-52px" src="assets/students/s3156.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="bank">
       <div>
         <div class="hint">ธนาคารกรุงไทย <span class="nw">สาขาเทคโนโลยีพระจอมเกล้าฯ</span> <span class="nw">ลาดกระบัง</span></div>
@@ -475,6 +562,7 @@
         <div><strong>เงินสวัสดิการโรงเรียน<span class="nw">พรตพิทยพยัต</span></strong></div>
       </div>
       <a class="btn btn-main applyLink go" href="#apply">ไปที่ใบสมัคร</a>
+    </div>
     </div>
     <p class="note">ระบบตรวจสลิปซ้ำ เลขบัญชีผู้รับ และยอดเงินให้อัตโนมัติ การสมัครสมบูรณ์เมื่อสถานะเป็น "ยืนยันการชำระเงินแล้ว" ซึ่งเจ้าหน้าที่ตรวจกับรายการเงินเข้าบัญชีโรงเรียน</p>
   </section>
@@ -493,6 +581,8 @@
           <li>ให้นั่งสอบจนหมดเวลา</li>
         </ul>
       </div>
+      <div class="pk-host rules-host">
+      <div class="pk" aria-hidden="true" style="--hd:52px"><img class="st s3132" style="--x:calc(100% - 92px);--y:-56px" src="assets/students/s3132.webp" alt="" loading="lazy" decoding="async"><img class="st s3172" style="--x:calc(100% - 200px);--y:-52px" src="assets/students/s3172.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="card">
         <div class="prep-head"><h3 style="margin:0">อุปกรณ์เข้าห้องสอบ</h3><span class="prep-count">เตรียมแล้ว <b id="prepN">0</b> จาก <b id="prepT">6</b></span></div>
         <div class="prep-bar" aria-hidden="true"><i id="prepBar"></i></div>
@@ -506,6 +596,7 @@
         </ul>
         <div class="prep-done" id="prepDone">เตรียมอุปกรณ์ครบแล้ว พร้อมเข้าห้องสอบ</div>
         <p class="hint" style="margin:10px 0 0">ติ๊กรายการที่เตรียมแล้วได้ เว็บจะจำไว้ในเครื่องนี้</p>
+      </div>
       </div>
     </div>
   </section>
@@ -523,6 +614,8 @@
         <div class="err" id="lkErr" role="alert"></div>
         <p class="hint" id="pubState" style="margin-bottom:0"></p>
       </form>
+      <div class="pk-host login-host">
+      <div class="pk" aria-hidden="true" style="--hd:52px"><img class="st s3250" style="--x:calc(100% - 92px);--y:-54px" src="assets/students/s3250.webp" alt="" loading="lazy" decoding="async"><img class="st s3136" style="--x:calc(100% - 196px);--y:-52px" src="assets/students/s3136.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="panel infop" id="lkInfo">
         <h3>สิ่งที่ดูได้หลังเข้าสู่ระบบ</h3>
         <ul>
@@ -532,6 +625,7 @@
         </ul>
         <div class="lock">เว็บไซต์นี้ไม่มีการประกาศรายชื่อผู้สมัครทั้งหมด ผู้สมัครเห็นเฉพาะข้อมูลของตนเองเมื่อกรอกเลขประจำตัวประชาชนหรือเลขที่สมัครคู่กับเบอร์โทรศัพท์ที่ใช้สมัครถูกต้อง</div>
       </div>
+      </div>
       <div class="panel dash" id="dash" aria-live="polite"></div>
     </div>
   </section>
@@ -540,13 +634,14 @@
     <h2>รางวัลและสิทธิพิเศษ</h2>
     <p class="sub">จัดอันดับแยกตามสนามสอบ</p>
     <div class="awards">
-      <div class="award a1"><div class="rk mark"><small>TOP</small>10</div><p>รับเกียรติบัตร<br>ผลการสอบยอดเยี่ยม</p></div>
-      <div class="award a2"><div class="rk mark"><small>TOP</small>5</div><p>รับสิทธิพิเศษ<br>ลดหย่อนค่าเทอม*</p></div>
+      <div class="pk-host award-host"><div class="pk" aria-hidden="true" style="--hd:54px"><img class="st s3192" style="--x:calc(100% - 110px);--y:-56px" src="assets/students/s3192.webp" alt="" loading="lazy" decoding="async"></div><div class="award a1"><div class="rk mark"><small>TOP</small>10</div><p>รับเกียรติบัตร<br>ผลการสอบยอดเยี่ยม</p></div></div>
+      <div class="pk-host award-host"><div class="pk" aria-hidden="true" style="--hd:54px"><img class="st s3236" style="--x:calc(100% - 100px);--y:-56px" src="assets/students/s3236.webp" alt="" loading="lazy" decoding="async"></div><div class="award a2"><div class="rk mark"><small>TOP</small>5</div><p>รับสิทธิพิเศษ<br>ลดหย่อนค่าเทอม*</p></div></div>
     </div>
     <p class="note">*เงื่อนไขเป็นไปตามประกาศของโรงเรียน</p>
   </section>
 </main>
 
+<div class="foot-crew" aria-hidden="true"><img class="st s3127" style="--x:9%;--y:66%" src="assets/students/s3127.webp" alt="" loading="lazy" decoding="async"><img class="st s3175" style="--x:25%;--y:62%" src="assets/students/s3175.webp" alt="" loading="lazy" decoding="async"><img class="st s3136" style="--x:41%;--y:66%" src="assets/students/s3136.webp" alt="" loading="lazy" decoding="async"><img class="st s3216" style="--x:59%;--y:64%" src="assets/students/s3216.webp" alt="" loading="lazy" decoding="async"><img class="st s3250" style="--x:75%;--y:66%" src="assets/students/s3250.webp" alt="" loading="lazy" decoding="async"><img class="st s3192" style="--x:91%;--y:62%" src="assets/students/s3192.webp" alt="" loading="lazy" decoding="async"></div>
 <footer><div class="wrap">
   <div><strong>โรงเรียนพรตพิทยพยัต</strong> เลขที่ 4 ถ.หลวงพรต แขวงลาดกระบัง เขตลาดกระบัง กรุงเทพมหานคร 10520</div>
   <div id="contact">ทีมงานวัดผลและประเมินผล</div>
