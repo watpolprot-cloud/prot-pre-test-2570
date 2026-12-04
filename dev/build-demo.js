@@ -12,7 +12,7 @@ const cfg = {
   bank: { bankName: 'ธนาคารกรุงไทย', branch: 'สาขาเทคโนโลยีพระจอมเกล้าฯ ลาดกระบัง', accountDisplay: '693-0-53838-8', accountName: 'เงินสวัสดิการโรงเรียนพรตพิทยพยัต' },
   team: 'ทีมงานวัดผลและประเมินผล โรงเรียนพรตพิทยพยัต',
   registrationOpen: true, registrationNote: 'ขณะนี้ยังไม่เปิดรับสมัคร',
-  contact: 'กลุ่มบริหารวิชาการ โทร. 0-2326-4050 หรือ 093-428-1595',
+  contact: 'กลุ่มบริหารวิชาการ โทร. 0-2326-4050',
   statusPageUrl: 'index.html', aiSlipCheck: true
 };
 if (!src.includes('<?!= JSON.stringify(cfg) ?>')) throw new Error('ไม่พบจุดแทนค่า cfg');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROT PRE TEST 2570</title>
-<meta name="description" content="ลองสนามจริง ก่อนสอบจริง สนามสอบโรงเรียนพรตพิทยพยัต สำหรับนักเรียน ป.5–ป.6 และ ม.3 สอบวันเสาร์ที่ 23 มกราคม 2570">
+<meta name="description" content="PROT PRE TEST 2570 สอบวัดความรู้ สนาม ม.1 และสนาม ม.4 โรงเรียนพรตพิทยพยัต สำหรับนักเรียน ป.5–ป.6 และ ม.3 สอบวันเสาร์ที่ 23 มกราคม 2570 รับสมัครออนไลน์ถึง 15 มกราคม 2570 ค่าสมัครสอบ 99 บาท">
 <meta name="theme-color" content="#24103f">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,7 +139,7 @@
   .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .field{position:relative;border-radius:20px;padding:26px 24px;overflow:hidden;background:var(--surface);border:1.5px solid var(--line)}
   .field.p{background:var(--purple-2);border-color:var(--purple-2);color:#fff}
-  .field .lv{font:900 italic clamp(44px,6vw,64px)/1 var(--f-mark);letter-spacing:-1px}
+  .field .lv{font:900 italic clamp(40px,4.6vw,56px)/1 var(--f-mark);letter-spacing:-1px;white-space:nowrap}
   .field.p .lv{color:var(--gold)}
   .field.m .lv{color:var(--purple-2)}
   .field .to{font-size:21px;font-weight:700;margin-top:10px}
@@ -310,12 +310,18 @@
   .award .rk{font:900 italic clamp(54px,7vw,80px)/.9 var(--f-mark);letter-spacing:-2px;white-space:nowrap}
   .award .rk small{display:block;font-size:.32em;letter-spacing:1px;margin-bottom:4px}
   .award p{margin:0;font-size:18px;font-weight:600;line-height:1.45}
+  .award p .from{display:block;margin-top:4px;font-size:14px;font-weight:400;opacity:.82}
   .award.a1{background:var(--night);color:#fff} .award.a1 .rk{color:var(--gold)}
   .award.a2{background:var(--gold);color:var(--gold-ink)} .award.a2 .rk{color:var(--purple)}
 
   .foot-crew{position:relative;max-width:1080px;height:118px;margin:40px auto 0;overflow:hidden;--hd:46px}
   footer{position:relative;background:var(--night);color:#e2d6f5;padding:28px 0 32px;font-size:15px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+  footer .soc{flex-basis:100%;font-size:14px;color:#c9b8e6}
+  footer .soc a{color:var(--gold);text-decoration:none}
+  footer .soc a:hover{text-decoration:underline}
+  footer .sep{margin:0 4px}
+  @media (max-width:520px){footer .soc .sep{display:none} footer .soc .nw{display:block;margin-top:2px}}
 
   /* แถบสมัครติดล่างจอ (มือถือ เมื่อเปิดรับสมัคร) */
   .dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;align-items:center;gap:12px;background:var(--night);color:#fff;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transform:translateY(140%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
@@ -508,7 +514,7 @@
     <div>
       <span class="tag">ลองสนามจริง ก่อนสอบจริง</span>
       <h1>PROT PRE<span class="l2">TEST<span class="yr">2570</span></span></h1>
-      <p class="lead">สนามสอบจำลองสำหรับนักเรียน ป.5–ป.6 และ ม.3 ข้อสอบจาก<span class="nw">คณะกรรมการ</span>ของโรงเรียน <span class="nw">ห้องสอบจริง</span> <span class="nw">กติกาเหมือนวันสอบจริง</span></p>
+      <p class="lead">สอบวัดความรู้ <span class="nw">สนาม ม.1</span> และ<span class="nw">สนาม ม.4</span> สำหรับนักเรียน ป.5–ป.6 และ ม.3 ข้อสอบจาก<span class="nw">คณะกรรมการ</span>ของโรงเรียน <span class="nw">ห้องสอบจริง</span> <span class="nw">กติกาเหมือนวันสอบจริง</span></p>
       <div class="cta">
         <a class="btn btn-main applyLink" href="#apply">สมัครสอบออนไลน์</a>
         <a class="btn btn-line" href="#login">เข้าสู่ระบบผู้สมัคร</a>
@@ -533,7 +539,7 @@
     <div class="ticket">
       <div class="t-main">
         <div><small>วันสอบ</small><strong>23 ม.ค. 2570</strong><div class="hint">วันเสาร์ <span class="nw">เริ่มสอบ 08.30 น.</span></div></div>
-        <div><small>รับสมัคร</small><strong>มกราคม 2570</strong><span id="regState">ออนไลน์</span></div>
+        <div><small>รับสมัคร</small><strong>ถึง 15 ม.ค. 2570</strong><span id="regState">ออนไลน์</span></div>
         <div><small>ค่าสมัครสอบ</small><strong><span class="big">99</span> บาท</strong><div class="hint">ต่อคน</div></div>
         <div><small>สถานที่สอบ</small><strong>โรงเรียน<span class="nw">พรตพิทยพยัต</span></strong><div class="hint"><span class="nw">ถ.หลวงพรต</span> <span class="nw">เขตลาดกระบัง</span></div></div>
       </div>
@@ -553,10 +559,10 @@
 
   <section>
     <h2>ใครสมัครได้</h2>
-    <p class="sub">เลือกสนามตามระดับชั้นที่จะสอบเข้า</p>
+    <p class="sub">เลือกสนามตามระดับชั้นที่กำลังศึกษาอยู่</p>
     <div class="fields">
-      <a class="field p applyLink" href="#apply"><div class="crew" aria-hidden="true"><div class="rot on"><img class="st s3156" style="--x:30%;--y:66px" src="assets/students/s3156.webp" alt="" loading="lazy" decoding="async"><img class="st s3172" style="--x:74%;--y:76px" src="assets/students/s3172.webp" alt="" loading="lazy" decoding="async"></div><div class="rot"><img class="st s3136" style="--x:30%;--y:68px" src="assets/students/s3136.webp" alt="" loading="lazy" decoding="async"><img class="st s3175" style="--x:74%;--y:76px" src="assets/students/s3175.webp" alt="" loading="lazy" decoding="async"></div></div><div class="fx"><div class="lv">ป.5–ป.6</div><div class="to">ลองสนามสอบเข้า ม.1</div><div class="cnt" data-g="P"></div><span class="go">สมัครสนามนี้<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
-      <a class="field m applyLink" href="#apply"><div class="crew" aria-hidden="true"><div class="rot on"><img class="st s3216" style="--x:30%;--y:70px" src="assets/students/s3216.webp" alt="" loading="lazy" decoding="async"><img class="st s3127" style="--x:73%;--y:64px" src="assets/students/s3127.webp" alt="" loading="lazy" decoding="async"></div><div class="rot"><img class="st s3228" style="--x:30%;--y:70px" src="assets/students/s3228.webp" alt="" loading="lazy" decoding="async"><img class="st s5699" style="--x:73%;--y:64px" src="assets/students/s5699.webp" alt="" loading="lazy" decoding="async"></div><div class="rot"><img class="st s5773" style="--x:30%;--y:66px" src="assets/students/s5773.webp" alt="" loading="lazy" decoding="async"><img class="st s3192" style="--x:72%;--y:70px" src="assets/students/s3192.webp" alt="" loading="lazy" decoding="async"></div></div><div class="fx"><div class="lv">ม.3</div><div class="to">ลองสนามสอบเข้า ม.4</div><div class="cnt" data-g="M"></div><span class="go">สมัครสนามนี้<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+      <a class="field p applyLink" href="#apply"><div class="crew" aria-hidden="true"><div class="rot on"><img class="st s3156" style="--x:30%;--y:66px" src="assets/students/s3156.webp" alt="" loading="lazy" decoding="async"><img class="st s3172" style="--x:74%;--y:76px" src="assets/students/s3172.webp" alt="" loading="lazy" decoding="async"></div><div class="rot"><img class="st s3136" style="--x:30%;--y:68px" src="assets/students/s3136.webp" alt="" loading="lazy" decoding="async"><img class="st s3175" style="--x:74%;--y:76px" src="assets/students/s3175.webp" alt="" loading="lazy" decoding="async"></div></div><div class="fx"><div class="lv">สนาม ม.1</div><div class="to">นักเรียนที่กำลังศึกษาอยู่<span class="nw">ชั้น ป.5 และ ป.6</span></div><div class="cnt" data-g="P"></div><span class="go">สมัครสนามนี้<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+      <a class="field m applyLink" href="#apply"><div class="crew" aria-hidden="true"><div class="rot on"><img class="st s3216" style="--x:30%;--y:70px" src="assets/students/s3216.webp" alt="" loading="lazy" decoding="async"><img class="st s3127" style="--x:73%;--y:64px" src="assets/students/s3127.webp" alt="" loading="lazy" decoding="async"></div><div class="rot"><img class="st s3228" style="--x:30%;--y:70px" src="assets/students/s3228.webp" alt="" loading="lazy" decoding="async"><img class="st s5699" style="--x:73%;--y:64px" src="assets/students/s5699.webp" alt="" loading="lazy" decoding="async"></div><div class="rot"><img class="st s5773" style="--x:30%;--y:66px" src="assets/students/s5773.webp" alt="" loading="lazy" decoding="async"><img class="st s3192" style="--x:72%;--y:70px" src="assets/students/s3192.webp" alt="" loading="lazy" decoding="async"></div></div><div class="fx"><div class="lv">สนาม ม.4</div><div class="to">นักเรียนที่กำลังศึกษาอยู่<span class="nw">ชั้น ม.3</span></div><div class="cnt" data-g="M"></div><span class="go">สมัครสนามนี้<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
     </div>
   </section>
 
@@ -669,17 +675,18 @@
     <h2>รางวัลและสิทธิพิเศษ</h2>
     <p class="sub">จัดอันดับแยกตามสนามสอบ</p>
     <div class="awards">
-      <div class="pk-host award-host"><div class="pk" aria-hidden="true" style="--hd:54px"><img class="st s3192" style="--x:calc(100% - 110px);--y:-56px" src="assets/students/s3192.webp" alt="" loading="lazy" decoding="async"></div><div class="award a1"><div class="rk mark"><small>TOP</small>10</div><p>รับเกียรติบัตร<br>ผลการสอบยอดเยี่ยม</p></div></div>
+      <div class="pk-host award-host"><div class="pk" aria-hidden="true" style="--hd:54px"><img class="st s3192" style="--x:calc(100% - 110px);--y:-56px" src="assets/students/s3192.webp" alt="" loading="lazy" decoding="async"></div><div class="award a1"><div class="rk mark"><small>TOP</small>10</div><p>รับเกียรติบัตร<br>ผลการสอบยอดเยี่ยม<span class="from">จากโรงเรียนพรตพิทยพยัต (E-Certificate)</span></p></div></div>
       <div class="pk-host award-host"><div class="pk" aria-hidden="true" style="--hd:54px"><img class="st s3236" style="--x:calc(100% - 100px);--y:-56px" src="assets/students/s3236.webp" alt="" loading="lazy" decoding="async"></div><div class="award a2"><div class="rk mark"><small>TOP</small>5</div><p>รับสิทธิพิเศษ<br>ลดหย่อนค่าเทอม*</p></div></div>
     </div>
-    <p class="note">*เงื่อนไขเป็นไปตามประกาศของโรงเรียน</p>
+    <p class="note">*เงื่อนไขตามประกาศโรงเรียน</p>
   </section>
 </main>
 
 <div class="foot-crew" aria-hidden="true"><img class="st s3127" style="--x:9%;--y:66%" src="assets/students/s3127.webp" alt="" loading="lazy" decoding="async"><img class="st s3175" style="--x:25%;--y:62%" src="assets/students/s3175.webp" alt="" loading="lazy" decoding="async"><img class="st s3136" style="--x:41%;--y:66%" src="assets/students/s3136.webp" alt="" loading="lazy" decoding="async"><img class="st s3216" style="--x:59%;--y:64%" src="assets/students/s3216.webp" alt="" loading="lazy" decoding="async"><img class="st s3250" style="--x:75%;--y:66%" src="assets/students/s3250.webp" alt="" loading="lazy" decoding="async"><img class="st s3192" style="--x:91%;--y:62%" src="assets/students/s3192.webp" alt="" loading="lazy" decoding="async"></div>
 <footer><div class="wrap">
   <div><strong>โรงเรียนพรตพิทยพยัต</strong> เลขที่ 4 ถ.หลวงพรต แขวงลาดกระบัง เขตลาดกระบัง กรุงเทพมหานคร 10520</div>
-  <div id="contact">ทีมงานวัดผลและประเมินผล</div>
+  <div id="contact">ทีมงานวัดผลและประเมินผล · กลุ่มบริหารวิชาการ โทร. 0-2326-4050</div>
+  <div class="soc">Facebook: โรงเรียนพรตพิทยพยัต protpittayapayat school <span class="nw"><span class="sep">·</span> <a href="https://www.prot.ac.th/" target="_blank" rel="noopener">www.prot.ac.th</a></span></div>
 </div></footer>
 
 <div class="dock" id="dock" aria-hidden="true">
@@ -699,13 +706,13 @@
 
   // ---------- ข้อมูลตัวอย่าง (โหมดสาธิต) ----------
   var DEMO_INFO = { ok:true, counts:{P:128,M:74}, seatsPublished:true, resultsPublished:true,
-    announcement:'ตัวอย่างประกาศ: เปิดรับสมัครออนไลน์ เดือนมกราคม 2570',
+    announcement:'ตัวอย่างประกาศ: เปิดรับสมัครออนไลน์ ถึง 15 มกราคม 2570',
     config:{ registrationOpen:true, contact:'กลุ่มบริหารวิชาการ โทร. 0-2326-4050', groups:[{code:'P',full:false},{code:'M',full:false}] },
     schedule:[
-      {date:'มกราคม 2570', item:'เปิดรับสมัครออนไลน์', note:'วันเริ่ม-สิ้นสุด รอประกาศ'},
-      {date:'(รอกำหนด)', item:'ประกาศเลขที่นั่งสอบและห้องสอบ', note:'เข้าระบบที่เว็บไซต์นี้'},
-      {date:'23 มกราคม 2570', item:'วันสอบ', note:'ณ โรงเรียนพรตพิทยพยัต'},
-      {date:'(รอกำหนด)', item:'ประกาศผลสอบ', note:'TOP 10 รับเกียรติบัตร · TOP 5 รับสิทธิพิเศษลดหย่อนค่าเทอม*'}],
+      {date:'วันนี้ – 15 มกราคม 2570', item:'เปิดรับสมัครสอบ', note:'สมัครออนไลน์ ค่าสมัครสอบ 99 บาท'},
+      {date:'18 มกราคม 2570', item:'ประกาศรายชื่อผู้มีสิทธิ์สอบ', note:'เข้าระบบที่เว็บไซต์นี้'},
+      {date:'23 มกราคม 2570', item:'วันสอบวัดความรู้', note:'วันเสาร์ ณ โรงเรียนพรตพิทยพยัต'},
+      {date:'1 กุมภาพันธ์ 2570', item:'ประกาศผลสอบ', note:'TOP 10 รับเกียรติบัตร · TOP 5 รับสิทธิพิเศษลดหย่อนค่าเทอม*'}],
     timetable:[
       {time:'07.30–08.00 น.', item:'ลงทะเบียนและเข้าแถวตามห้องสอบ', note:'ลานโดมอเนกประสงค์'},
       {time:'08.30–10.00 น.', item:'สอบวิชาคณิตศาสตร์ และวิชาภาษาอังกฤษ', note:''},
