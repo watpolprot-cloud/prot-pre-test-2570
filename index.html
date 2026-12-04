@@ -59,6 +59,8 @@
   nav a:hover{background:rgba(255,255,255,.1)}
   nav a.login{background:var(--gold);color:var(--gold-ink);font-weight:700}
   nav a.login:hover{background:var(--gold-2)}
+  @media (max-width:410px){ nav a.login .lg-x{display:none} }
+  @media (max-width:350px){ header.top .wrap{gap:8px} header.top img{height:32px} header.top .brand{font-size:14px !important} nav a{padding:7px 9px;font-size:14px} }
 
   /* ---------- ปุ่ม ---------- */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 22px;font:700 17px/1.3 var(--f-thai);cursor:pointer;text-decoration:none;transition:transform .15s ease, background-color .15s ease}
@@ -81,6 +83,9 @@
   .tag{display:inline-block;background:var(--gold);color:var(--gold-ink);font-weight:700;border-radius:999px;padding:4px 16px;font-size:15px}
   .hero h1{margin:16px 0 14px;font-family:var(--f-mark);font-style:italic;font-weight:900;font-size:clamp(54px,9.6vw,118px);line-height:.88;letter-spacing:-1px}
   .hero h1 .l2{display:block;color:var(--gold)}
+  /* จอคอม (2 คอลัมน์): ให้หัวเรื่องอยู่ 2 บรรทัด "PROT PRE / TEST 2570" ปุ่มสมัครสอบจึงอยู่ในจอแรกของโน้ตบุ๊ก */
+  @media (min-width:901px){ .hero h1{font-size:clamp(80px,calc((100vw - 76px) * .102),102px)} }
+  @media (max-width:340px){ .hero h1{font-size:48px} }
   .hero h1 .yr{display:inline-block;-webkit-text-stroke:2px #fff;color:transparent;margin-left:.12em}
   .hero p.lead{font-size:clamp(17px,2.2vw,20px);margin:0 0 26px;color:#e6dcf6;max-width:34em}
   .hero .who-line{margin-top:18px;color:#cbbde6;font-size:15px}
@@ -123,7 +128,7 @@
   .t-stub small{color:var(--muted);font-size:14px}
   .cd{display:flex;gap:10px;align-items:flex-end;margin-top:4px}
   .cd div{text-align:center;min-width:0}
-  .cd b{display:block;font:900 italic 34px/1 var(--f-mark);color:var(--purple-2);font-variant-numeric:tabular-nums}
+  .cd b{display:block;font:900 italic 34px/1 var(--f-mark);color:var(--accent);font-variant-numeric:tabular-nums}
   .cd .days b{color:var(--orange);font-size:44px}
   .cd span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
   #cdDone{display:none;font-weight:700;color:var(--accent);font-size:18px}
@@ -177,9 +182,9 @@
   .bank{background:var(--night);color:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;position:relative;overflow:hidden}
   .bank:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(247,181,0,.25), transparent 70%);pointer-events:none}
   .bank .hint{color:#cbbde6;font-size:14px}
-  .bank .acc{font:900 italic clamp(30px,4.4vw,42px)/1.1 var(--f-mark);color:var(--gold);letter-spacing:1px;margin:4px 0}
+  .bank .acc{font:900 italic clamp(30px,4.4vw,42px)/1.1 var(--f-mark);color:var(--gold);letter-spacing:1px;margin:4px 0;white-space:nowrap}
   .bank .acc-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .copy{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:6px 12px;font:600 14px/1.2 var(--f-thai);cursor:pointer}
+  .copy{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:9px 14px;font:600 14px/1.2 var(--f-thai);cursor:pointer}
   .copy:hover{background:rgba(255,255,255,.18)}
   .copy.done{background:var(--ok-soft);color:var(--ok);border-color:transparent}
   .bank .go{margin-left:auto;position:relative;z-index:1}
@@ -190,7 +195,7 @@
   ul.rules b{color:var(--err)}
   .prep-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
   .prep-count{font-size:14px;color:var(--muted)}
-  .prep-count b{font:900 italic 18px/1 var(--f-mark);color:var(--purple-2)}
+  .prep-count b{font:900 italic 18px/1 var(--f-mark);color:var(--accent)}
   .prep-bar{height:6px;border-radius:6px;background:var(--surface-2);margin:8px 0 12px;overflow:hidden}
   .prep-bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:6px;transition:width .3s ease}
   .equip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
@@ -219,6 +224,9 @@
   .b-ok{background:var(--ok-soft);color:var(--ok)} .b-wait{background:var(--warn-soft);color:var(--warn)} .b-err{background:var(--err-soft);color:var(--err)}
   .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0}
   .kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600}
+  .kv .idm{white-space:nowrap}
+  .seg{display:inline-block}
+  @media (max-width:400px){ .kv{gap:4px 10px} .kv dt{font-size:15px} }
   .seat{margin-top:14px;background:var(--night);color:#fff;border-radius:14px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .seat small{display:block;opacity:.85}
   .seat strong{font:900 italic 26px/1.2 var(--f-mark);color:var(--gold)}
@@ -235,7 +243,7 @@
   .res-total em{display:block;font-style:normal;font-size:14px;color:#cbbde6;margin-top:4px}
   .res-rank{border:1.5px solid var(--line);border-radius:16px;padding:14px 22px;min-width:190px}
   .res-rank small{color:var(--muted)}
-  .res-rank b{font:900 italic 50px/1.05 var(--f-mark);color:var(--purple-2)}
+  .res-rank b{font:900 italic 50px/1.05 var(--f-mark);color:var(--accent)}
   .res-rank .top10{margin-top:6px}
   .sc{display:grid;grid-template-columns:minmax(100px,auto) minmax(0,1fr) auto;gap:10px 14px;align-items:center}
   .sc.nofull{grid-template-columns:1fr auto}
@@ -246,12 +254,12 @@
   .res-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 18px}
   .rc{border-radius:16px;padding:14px 18px;border:1.5px solid var(--line);background:var(--surface)}
   .rc small{display:block;color:var(--muted);font-size:14px}
-  .rc b{display:block;font:900 italic 42px/1.08 var(--f-mark);color:var(--purple-2)}
+  .rc b{display:block;font:900 italic 42px/1.08 var(--f-mark);color:var(--accent);white-space:nowrap}
   .rc b span{font-size:20px;font-weight:800;color:var(--muted);margin-left:4px}
   .rc em{display:block;font-style:normal;font-size:14px;color:var(--muted);line-height:1.45;margin-top:2px}
   .rc.main{background:var(--night);border-color:var(--night);color:#fff}
   .rc.main small,.rc.main em{color:#cbbde6} .rc.main b{color:var(--gold)} .rc.main b span{color:#e2d6f5}
-  .rc .top10{margin-top:6px;font-size:14px;padding:2px 12px}
+  .rc .top10{margin-top:6px;font-size:14px;padding:3px 12px;border-radius:14px;line-height:1.4}
   .pos{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px 14px;margin-bottom:18px;background:linear-gradient(180deg,var(--surface),var(--surface-2))}
   .pos-h,.subj-h{font-weight:700;color:var(--accent);margin-bottom:34px}
   .subj-h{margin:0 0 10px}
@@ -295,6 +303,8 @@
   .gloss-note b{color:var(--ink);font-weight:600;margin-right:8px}
   @media (max-width:900px){ .res-grid{grid-template-columns:1fr 1fr} .gloss dl{grid-template-columns:1fr} }
   @media (max-width:560px){ .srow{grid-template-columns:1fr auto} .strack{grid-column:1 / -1;order:3} .sstat{grid-column:1 / -1;order:4;justify-content:flex-start} .rc b{font-size:34px} }
+  @media (max-width:420px){ .rc{padding:12px 13px} .rc b{font-size:30px} .rc b span{font-size:16px;margin-left:3px} }
+  @media (max-width:370px){ .rc b{font-size:27px} .rc b span{font-size:15px} }
   .ec-tb{margin-top:14px;font-size:16px}
   .ec-tb th,.ec-tb td{border-bottom:1px solid #d9d2e3;color:#1a1422;padding:7px 10px}
   .ec-tb .sum td{font-weight:700;border-top:1.5px solid #3a1d5c}
@@ -342,6 +352,26 @@
   .ec-grid dt{color:#5c5466} .ec-grid dd{margin:0;font-weight:700}
   .ec-seat{font:900 italic 36px/1.1 var(--f-mark);color:#3a1d5c}
   .ec-rules{margin-top:16px;font-size:14px;border-top:1px dashed #999;padding-top:10px;color:#333}
+  .ec-tbw{overflow-x:auto}
+  .ec-tb th{white-space:nowrap}
+  .ec .nw{white-space:nowrap}
+  @media screen and (max-width:520px){
+    #examCard{padding:16px 10px}
+    .ec{padding:16px 14px}
+    .ec-head{gap:10px}
+    .ec-head img{height:54px}
+    .ec-head h2{font-size:20px}
+    .ec-grid{font-size:15px;gap:6px 12px}
+    .ec-tb{font-size:13.5px}
+    .ec-tb th,.ec-tb td{padding:6px 4px}
+    .ec-tb .lx{display:none}
+    .ec-rank{font-size:16px}
+  }
+  @media screen and (max-width:350px){
+    .ec{padding:14px 10px}
+    .ec-tb{font-size:12.5px}
+    .ec-tb th,.ec-tb td{padding:6px 3px}
+  }
   @media print{
     body{background:#fff !important;color:#000}
     body > *:not(#examCard){display:none !important}
@@ -489,6 +519,15 @@
     .bank-host{margin-top:100px}
     .foot-crew{--hd:34px;height:90px}
   }
+  /* จอแคบมาก (มือถือ 320–400 px): ข้อความในการ์ดสนามสอบไม่ทับภาพนักเรียน */
+  @media (max-width:400px){ .field .to{font-size:16px} .field .crew{--hd:38px} }
+  @media (max-width:350px){
+    .bank{padding:20px 16px} .bank .acc{font-size:26px;letter-spacing:.5px}
+    .t-main strong{font-size:15.5px} .t-main .big{font-size:26px}
+    .sheet-foot{font-size:12px}
+    #timetable td{display:block} #timetable td.t{padding-bottom:0;border-bottom:0} #timetable td.t + td{padding-top:2px}
+  }
+  @media (max-width:340px){ .field{padding:20px 14px} .field .lv{font-size:34px} .field .to{font-size:14.5px} .field .crew{width:42%;--hd:34px} .field .go{font-size:13px;padding:6px 10px 6px 12px} }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*:before,*:after{animation:none !important;transition:none !important}
@@ -505,7 +544,7 @@
 <header class="top"><div class="wrap">
   <img src="assets/emblem-gold.png" alt="ตราโรงเรียนพรตพิทยพยัต">
   <span class="brand mark">PROT PRE <b>TEST</b> 2570</span>
-  <nav><a href="#schedule">กำหนดการ</a><a href="#apply">วิธีสมัคร</a><a href="#rules">ระเบียบการสอบ</a><a class="login" href="#login">เข้าสู่ระบบผู้สมัคร</a></nav>
+  <nav><a href="#schedule">กำหนดการ</a><a href="#apply">วิธีสมัคร</a><a href="#rules">ระเบียบการสอบ</a><a class="login" href="#login">เข้าสู่ระบบ<span class="lg-x">ผู้สมัคร</span></a></nav>
 </div></header>
 
 <div class="hero">
@@ -539,7 +578,7 @@
     <div class="ticket">
       <div class="t-main">
         <div><small>วันสอบ</small><strong>23 ม.ค. 2570</strong><div class="hint">วันเสาร์ <span class="nw">เริ่มสอบ 08.30 น.</span></div></div>
-        <div><small>รับสมัคร</small><strong>ถึง 15 ม.ค. 2570</strong><span id="regState">ออนไลน์</span></div>
+        <div><small>รับสมัคร</small><strong class="nw">ถึง 15 ม.ค. 2570</strong><span id="regState">ออนไลน์</span></div>
         <div><small>ค่าสมัครสอบ</small><strong><span class="big">99</span> บาท</strong><div class="hint">ต่อคน</div></div>
         <div><small>สถานที่สอบ</small><strong>โรงเรียน<span class="nw">พรตพิทยพยัต</span></strong><div class="hint"><span class="nw">ถ.หลวงพรต</span> <span class="nw">เขตลาดกระบัง</span></div></div>
       </div>
@@ -576,10 +615,12 @@
     <h2>กำหนดการ</h2>
     <p class="sub">อัปเดตจากระบบรับสมัครโดยอัตโนมัติ</p>
     <div class="grid2">
-      <ul class="timeline" id="timeline"><li class="hint">กำลังโหลด...</li></ul>
+      <!-- สำเนากำหนดการและตารางเวลา ตรงกับแท็บ "กำหนดการ" และ "ตารางเวลาวันสอบ" ในชีตระบบรับสมัคร (4 ธ.ค. 2569)
+           แสดงทันทีเมื่อเปิดหน้า แล้วเว็บจะแทนที่ด้วยข้อมูลล่าสุดจากระบบรับสมัครเมื่อระบบตอบกลับ -->
+      <ul class="timeline" id="timeline"><li><div class="d">วันนี้ – 15 มกราคม 2570</div><div>เปิดรับสมัครสอบ</div><div class="n"><span class="seg">สมัครออนไลน์ ค่าสมัครสอบ 99 บาท</span></div></li><li><div class="d">18 มกราคม 2570</div><div>ประกาศรายชื่อผู้มีสิทธิ์สอบ</div><div class="n"><span class="seg">เข้าระบบที่เว็บไซต์นี้</span></div></li><li class="key"><div class="d">23 มกราคม 2570</div><div>วันสอบวัดความรู้</div><div class="n"><span class="seg">วันเสาร์ ณ โรงเรียนพรตพิทยพยัต</span></div></li><li><div class="d">1 กุมภาพันธ์ 2570</div><div>ประกาศผลสอบ</div><div class="n"><span class="seg">TOP 10 รับเกียรติบัตร</span> · <span class="seg">TOP 5 รับสิทธิพิเศษลดหย่อนค่าเทอม*</span></div></li></ul>
       <div class="card">
         <h3>ตารางเวลาวันสอบ</h3>
-        <table id="timetable"><tbody><tr><td class="hint">กำลังโหลด...</td></tr></tbody></table>
+        <table id="timetable"><tbody><tr><td class="t">07.30–08.00 น.</td><td>ลงทะเบียนและเข้าแถวตามห้องสอบ<div class="hint">ลานโดมอเนกประสงค์ (ตามปี 2569 รอยืนยัน)</div></td></tr><tr><td class="t">08.30–10.00 น.</td><td>สอบวิชาคณิตศาสตร์ และวิชาภาษาอังกฤษ</td></tr><tr><td class="t">10.00–10.10 น.</td><td>พัก</td></tr><tr><td class="t">10.10–12.10 น.</td><td>สอบวิชาวิทยาศาสตร์ วิชาภาษาไทย และวิชาสังคมศึกษาฯ</td></tr></tbody></table>
         <div class="subjects"><span>ภาษาไทย</span><span>คณิตศาสตร์</span><span>วิทยาศาสตร์</span><span>สังคมศึกษาฯ</span><span>ภาษาอังกฤษ</span></div>
       </div>
     </div>
@@ -647,7 +688,7 @@
     <p class="sub">ดูสถานะการสมัคร เลขที่นั่งสอบ พิมพ์บัตรเข้าสอบ และผลสอบ เฉพาะของตนเอง</p>
     <div class="login-wrap">
       <form class="panel" id="lkForm" autocomplete="off">
-        <label for="lkId">เลขประจำตัวประชาชน หรือ เลขที่สมัคร</label>
+        <label for="lkId"><span class="nw">เลขประจำตัวประชาชน</span> หรือ <span class="nw">เลขที่สมัคร</span></label>
         <input id="lkId" maxlength="17" placeholder="13 หลัก หรือ เช่น P700001">
         <label for="lkPhone">รหัสผ่าน (เบอร์โทรศัพท์ที่ใช้สมัคร)</label>
         <input id="lkPhone" type="password" inputmode="numeric" maxlength="12" placeholder="08xxxxxxxx">
@@ -661,10 +702,10 @@
         <h3>สิ่งที่ดูได้หลังเข้าสู่ระบบ</h3>
         <ul>
           <li>สถานะการตรวจสลิปและการชำระเงิน</li>
-          <li>เลขที่นั่งสอบ ห้องสอบ และพิมพ์บัตรเข้าสอบ (เมื่อประกาศแล้ว)</li>
-          <li>คะแนนสอบรายวิชาและคะแนนรวม (เมื่อประกาศผลแล้ว)</li>
+          <li>เลขที่นั่งสอบ ห้องสอบ และพิมพ์บัตรเข้าสอบ <span class="nw">(เมื่อประกาศแล้ว)</span></li>
+          <li>คะแนนสอบรายวิชาและคะแนนรวม <span class="nw">(เมื่อประกาศผลแล้ว)</span></li>
         </ul>
-        <div class="lock">เว็บไซต์นี้ไม่มีการประกาศรายชื่อผู้สมัครทั้งหมด ผู้สมัครเห็นเฉพาะข้อมูลของตนเองเมื่อกรอกเลขประจำตัวประชาชนหรือเลขที่สมัครคู่กับเบอร์โทรศัพท์ที่ใช้สมัครถูกต้อง</div>
+        <div class="lock">เว็บไซต์นี้ไม่มีการประกาศรายชื่อผู้สมัครทั้งหมด <span class="nw">ผู้สมัครเห็นเฉพาะข้อมูลของตนเอง</span> เมื่อกรอก<span class="nw">เลขประจำตัวประชาชน</span>หรือ<span class="nw">เลขที่สมัคร</span> คู่กับ<span class="nw">เบอร์โทรศัพท์ที่ใช้สมัคร</span>ถูกต้อง</div>
       </div>
       </div>
       <div class="panel dash" id="dash" aria-live="polite"></div>
@@ -684,8 +725,8 @@
 
 <div class="foot-crew" aria-hidden="true"><img class="st s3127" style="--x:9%;--y:66%" src="assets/students/s3127.webp" alt="" loading="lazy" decoding="async"><img class="st s3175" style="--x:25%;--y:62%" src="assets/students/s3175.webp" alt="" loading="lazy" decoding="async"><img class="st s3136" style="--x:41%;--y:66%" src="assets/students/s3136.webp" alt="" loading="lazy" decoding="async"><img class="st s3216" style="--x:59%;--y:64%" src="assets/students/s3216.webp" alt="" loading="lazy" decoding="async"><img class="st s3250" style="--x:75%;--y:66%" src="assets/students/s3250.webp" alt="" loading="lazy" decoding="async"><img class="st s3192" style="--x:91%;--y:62%" src="assets/students/s3192.webp" alt="" loading="lazy" decoding="async"></div>
 <footer><div class="wrap">
-  <div><strong>โรงเรียนพรตพิทยพยัต</strong> เลขที่ 4 ถ.หลวงพรต แขวงลาดกระบัง เขตลาดกระบัง กรุงเทพมหานคร 10520</div>
-  <div id="contact">ทีมงานวัดผลและประเมินผล · กลุ่มบริหารวิชาการ โทร. 0-2326-4050</div>
+  <div><strong>โรงเรียนพรตพิทยพยัต</strong> <span class="nw">เลขที่ 4 ถ.หลวงพรต</span> <span class="nw">แขวงลาดกระบัง</span> <span class="nw">เขตลาดกระบัง</span> <span class="nw">กรุงเทพมหานคร 10520</span></div>
+  <div id="contact">ทีมงานวัดผลและประเมินผล · กลุ่มบริหารวิชาการ <span class="nw">โทร. 0-2326-4050</span></div>
   <div class="soc">Facebook: โรงเรียนพรตพิทยพยัต protpittayapayat school <span class="nw"><span class="sep">·</span> <a href="https://www.prot.ac.th/" target="_blank" rel="noopener">www.prot.ac.th</a></span></div>
 </div></footer>
 
@@ -719,7 +760,7 @@
       {time:'10.00–10.10 น.', item:'พัก', note:''},
       {time:'10.10–12.10 น.', item:'สอบวิชาวิทยาศาสตร์ วิชาภาษาไทย และวิชาสังคมศึกษาฯ', note:''}] };
   var DEMO_ME = { ok:true, appId:'P700001', name:'เด็กหญิงตัวอย่าง ทดสอบระบบ', idMasked:'1-xxxx-xxxxx-12-1', grade:'ป.6', groupCode:'P',
-    group:'ลองสนามสอบเข้า ม.1', school:'โรงเรียนตัวอย่าง', submissionId:'T700001',
+    group:'สนาม ม.1', school:'โรงเรียนตัวอย่าง', submissionId:'T700001',
     payment:{ state:'ok', text:'ยืนยันการชำระเงินแล้ว การสมัครสมบูรณ์', message:'' },
     seatsPublished:true, seat:{ seatNo:'P0105', room:'531', building:'อาคาร 5' },
     resultsPublished:true, result:{ scores:[{subject:'ภาษาไทย',score:20,full:null},{subject:'คณิตศาสตร์',score:18,full:null},{subject:'วิทยาศาสตร์',score:22,full:null},{subject:'สังคมศึกษาฯ',score:15,full:null},{subject:'ภาษาอังกฤษ',score:24,full:null}], total:99, totalFull:null, rank:4, top10:true },
@@ -737,13 +778,13 @@
   }
   var PREVIEW = {
     DEMO1: { ok:true, demo:true, appId:'DEMO1', name:'เด็กหญิงตัวอย่าง ข้อมูลจำลอง', idMasked:'x-xxxx-xxxxx-xx-x', grade:'ป.6', groupCode:'P',
-      group:'ลองสนามสอบเข้า ม.1', school:'โรงเรียนตัวอย่าง', submissionId:'ตัวอย่าง',
+      group:'สนาม ม.1', school:'โรงเรียนตัวอย่าง', submissionId:'ตัวอย่าง',
       payment:{ state:'ok', text:'ยืนยันการชำระเงินแล้ว การสมัครสมบูรณ์', message:'' },
       seatsPublished:true, seat:{ seatNo:'P0105', room:'531', building:'อาคาร 5' },
       resultsPublished:true, result:previewResult({ n:128, sc:[25,27,25,22,25], mean:[19.4,17.8,18.6,18.9,16.2], sd:[3.6,4.9,4.1,3.8,5.2], min:[8,5,7,9,4], max:[29,30,29,28,30], total:124, tm:[90.9,15.8,41,137], rank:4 }),
       examDate:'วันเสาร์ที่ 23 มกราคม 2570', place:'โรงเรียนพรตพิทยพยัต' },
     DEMO4: { ok:true, demo:true, appId:'DEMO4', name:'นายตัวอย่าง ข้อมูลจำลอง', idMasked:'x-xxxx-xxxxx-xx-x', grade:'ม.3', groupCode:'M',
-      group:'ลองสนามสอบเข้า ม.4', school:'โรงเรียนตัวอย่าง', submissionId:'ตัวอย่าง',
+      group:'สนาม ม.4', school:'โรงเรียนตัวอย่าง', submissionId:'ตัวอย่าง',
       payment:{ state:'ok', text:'ยืนยันการชำระเงินแล้ว การสมัครสมบูรณ์', message:'' },
       seatsPublished:true, seat:{ seatNo:'M0212', room:'542', building:'อาคาร 5' },
       resultsPublished:true, result:previewResult({ n:74, sc:[18,15,20,21,17], mean:[17.2,14.1,16.8,18.5,15.9], sd:[3.9,5.1,4.4,3.7,4.8], min:[6,3,5,8,4], max:[28,27,29,29,28], total:91, tm:[82.5,16.4,38,131], rank:23 }),
@@ -763,7 +804,12 @@
         return res({ ok:false, error:'ไม่พบข้อมูล หรือเบอร์โทรศัพท์ไม่ตรงกับที่ใช้สมัคร (ตัวอย่าง: 1234567890121 / 0812345678)' });
       }
     }, 450); });
-    return fetch(API, { method:'POST', body: JSON.stringify(body), redirect:'follow' }).then(function(r){ return r.json(); });
+    // รอได้สูงสุด 30 วินาที แล้วถือว่าเชื่อมต่อไม่สำเร็จ (ปุ่มไม่ค้างที่ "กำลังตรวจสอบ...")
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 30000);
+    var opt = { method:'POST', body: JSON.stringify(body), redirect:'follow' };
+    if (ctl) opt.signal = ctl.signal;
+    return fetch(API, opt).then(function(r){ return r.json(); }).then(function(d){ clearTimeout(timer); return d; }, function(e){ clearTimeout(timer); throw e; });
   }
 
   if (DEMO) $('demoBar').hidden = false;
@@ -772,28 +818,59 @@
     else { a.href = 'form-demo.html'; }
   });
 
-  call({ action:'info' }).then(function(d){
-    if (!d || !d.ok) throw 0;
-    $('timeline').innerHTML = (d.schedule || []).map(function(s){
-      return '<li' + (/วันสอบ/.test(s.item) ? ' class="key"' : '') + '><div class="d">' + esc(s.date) + '</div><div>' + esc(s.item) + '</div>' + (s.note ? '<div class="n">' + esc(s.note) + '</div>' : '') + '</li>';
-    }).join('') || '<li class="hint">รอประกาศกำหนดการ</li>';
-    $('timetable').innerHTML = '<tbody>' + ((d.timetable || []).map(function(r){
+  // ---------- ข้อมูลจากระบบรับสมัคร (กำหนดการ สถานะรับสมัคร จำนวนผู้สมัคร) ----------
+  // หน้าเว็บมีสำเนากำหนดการฝังอยู่แล้ว จึงแสดงได้ทันที ข้อมูลจากระบบใช้แทนที่เมื่อระบบตอบกลับ
+  // และเก็บสำเนาล่าสุดไว้ในเครื่องผู้ใช้ เพื่อแสดงทันทีในครั้งถัดไป (ไม่มีข้อมูลส่วนบุคคล)
+  var REG_END = new Date('2027-01-15T23:59:59+07:00').getTime();   // รับสมัครถึง 15 ม.ค. 2570
+  var INFO_KEY = 'ppt2570-info', INFO_FRESH = 3 * 60 * 1000, INFO_KEEP = 7 * 24 * 3600 * 1000;
+  function setHtml(el, html){ if (el.innerHTML !== html) el.innerHTML = html; }
+  function seg(t){ return esc(t).split(' · ').map(function(x){ return '<span class="seg">' + x + '</span>'; }).join(' · '); }   // ตัดบรรทัดเป็นช่วง ไม่ตัดกลางคำ
+  function regState(open){
+    $('regState').textContent = open ? 'เปิดรับสมัครแล้ว' : (Date.now() > REG_END ? 'ปิดรับสมัครแล้ว' : 'ขณะนี้ปิดรับสมัคร');
+    document.body.classList.toggle('reg-open', !!open);
+  }
+  function applyInfo(d, live){
+    var cfg = d.config || {};
+    if (Array.isArray(d.schedule)) setHtml($('timeline'), d.schedule.map(function(s){
+      return '<li' + (/วันสอบ/.test(s.item) ? ' class="key"' : '') + '><div class="d">' + esc(s.date) + '</div><div>' + esc(s.item) + '</div>' + (s.note ? '<div class="n">' + seg(s.note) + '</div>' : '') + '</li>';
+    }).join('') || '<li class="hint">รอประกาศกำหนดการ</li>');
+    if (Array.isArray(d.timetable)) setHtml($('timetable'), '<tbody>' + (d.timetable.map(function(r){
       return '<tr><td class="t">' + esc(r.time) + '</td><td>' + esc(r.item) + (r.note ? '<div class="hint">' + esc(r.note) + '</div>' : '') + '</td></tr>';
-    }).join('') || '<tr><td class="hint">รอประกาศ</td></tr>') + '</tbody>';
-    var full = {}; (d.config.groups || []).forEach(function(g){ full[g.code] = g.full; });
+    }).join('') || '<tr><td class="hint">รอประกาศ</td></tr>') + '</tbody>');
+    var full = {}; (cfg.groups || []).forEach(function(g){ full[g.code] = g.full; });
     document.querySelectorAll('[data-g]').forEach(function(el){
       var g = el.getAttribute('data-g'), n = d.counts && d.counts[g];
-      el.innerHTML = (n ? 'สมัครแล้ว ' + Number(n).toLocaleString('th-TH') + ' คน ' : '') + (full[g] ? '<span class="tag-full">ที่นั่งเต็ม</span>' : '');
+      setHtml(el, (n ? 'สมัครแล้ว ' + Number(n).toLocaleString('th-TH') + ' คน ' : '') + (full[g] ? '<span class="tag-full">ที่นั่งเต็ม</span>' : ''));
     });
-    if (d.announcement) { $('announce').style.display = 'block'; $('announce').textContent = d.announcement; }
-    $('regState').textContent = d.config.registrationOpen ? 'เปิดรับสมัครแล้ว' : 'ยังไม่เปิดรับสมัคร';
-    document.body.classList.toggle('reg-open', !!d.config.registrationOpen);
-    if (d.config.contact) $('contact').textContent = 'ทีมงานวัดผลและประเมินผล · ' + d.config.contact;
+    $('announce').style.display = d.announcement ? 'block' : 'none';
+    $('announce').textContent = d.announcement || '';
+    // ข้อมูลสด: เชื่อสถานะจากระบบ · สำเนาในเครื่อง: หลังวันปิดรับสมัครถือว่าปิดแล้ว
+    regState(!!cfg.registrationOpen && (live || Date.now() <= REG_END));
+    // เบอร์โทรไม่ตัดขึ้นบรรทัดใหม่กลางเลข
+    if (cfg.contact) setHtml($('contact'), 'ทีมงานวัดผลและประเมินผล · ' + esc(cfg.contact).replace(/(โทร\.?\s*)?\d[\d\-]{5,}\d/g, function(m){ return '<span class="nw">' + m + '</span>'; }));
     $('pubState').textContent = 'ที่นั่งสอบ: ' + (d.seatsPublished ? 'ประกาศแล้ว' : 'ยังไม่ประกาศ') + ' · ผลสอบ: ' + (d.resultsPublished ? 'ประกาศแล้ว' : 'ยังไม่ประกาศ');
-  }).catch(function(){
-    $('timeline').innerHTML = '<li class="hint">โหลดกำหนดการไม่สำเร็จ กรุณาลองใหม่ภายหลัง</li>';
-    $('timetable').innerHTML = '<tbody><tr><td class="hint">โหลดไม่สำเร็จ</td></tr></tbody>';
-  });
+    document.body.classList.toggle('res-pub', !!d.resultsPublished);
+  }
+  function loadInfo(tryNo){
+    call({ action:'info' }).then(function(d){
+      if (!d || !d.ok) throw 0;
+      applyInfo(d, true);
+      if (!DEMO) try { localStorage.setItem(INFO_KEY, JSON.stringify({ t:Date.now(), d:d })); } catch (e) {}
+    }).catch(function(){
+      // ระบบรับสมัครตอบช้าหรือไม่ตอบ: ลองใหม่อีก 1 ครั้ง ระหว่างนี้หน้าเว็บยังแสดงกำหนดการที่ฝังไว้
+      if (tryNo < 2) setTimeout(function(){ loadInfo(tryNo + 1); }, 4000);
+    });
+  }
+  if (Date.now() > REG_END) regState(false);
+  var cached = null;
+  if (!DEMO) try { cached = JSON.parse(localStorage.getItem(INFO_KEY) || 'null'); } catch (e) { cached = null; }
+  var age = cached && cached.d && cached.d.ok ? Date.now() - cached.t : -1;
+  if (age >= 0 && age < INFO_KEEP) { try { applyInfo(cached.d, false); } catch (e) {} }
+  if (!(age >= 0 && age < INFO_FRESH)) loadInfo(1);
+
+  // ชื่อสนามสอบตามโปสเตอร์ (สนาม ม.1 = ป.5–ป.6 · สนาม ม.4 = ม.3)
+  var FIELD = { P:'สนาม ม.1', M:'สนาม ม.4' };
+  function fieldName(d){ return FIELD[d.groupCode] || d.group || ''; }
 
   var me = null;
   function render(d){
@@ -801,7 +878,7 @@
     var cls = d.payment.state === 'ok' ? 'b-ok' : d.payment.state === 'rejected' ? 'b-err' : 'b-wait';
     var h = (d.demo ? '<div class="demo-note">ข้อมูลจำลองสำหรับดูตัวอย่างการรายงานผล ไม่ใช่ผู้สมัครจริง</div>' : '') + '<div class="who"><div><div class="hint">เลขที่สมัคร ' + esc(d.appId) + '</div><div class="name">' + esc(d.name) + '</div></div>' +
       '<button type="button" class="btn btn-soft out" id="logout">ออกจากระบบ</button></div>' +
-      '<dl class="kv"><dt>เลขประจำตัวประชาชน</dt><dd>' + esc(d.idMasked) + '</dd><dt>ชั้น</dt><dd>' + esc(d.grade) + ' · ' + esc(d.group) + '</dd>' +
+      '<dl class="kv"><dt>เลขประจำตัวประชาชน</dt><dd class="idm">' + esc(d.idMasked) + '</dd><dt>ชั้น</dt><dd>' + esc(d.grade) + ' · ' + esc(fieldName(d)) + '</dd>' +
       '<dt>โรงเรียนปัจจุบัน</dt><dd>' + esc(d.school) + '</dd></dl>' +
       '<div class="block"><h3>การชำระเงิน</h3><span class="badge ' + cls + '">' + esc(d.payment.text) + '</span>' +
       (d.payment.message ? '<p>' + esc(d.payment.message) + '</p>' : '') +
@@ -851,7 +928,7 @@
       '<div class="rc main"><small>คะแนนรวม</small><b>' + esc(R.total) + (R.totalFull ? '<span>/ ' + esc(R.totalFull) + '</span>' : '') + '</b>' +
         (pct != null ? '<em>คิดเป็นร้อยละ ' + f1(pct) + '</em>' : '') + '</div>' +
       (R.rank ? '<div class="rc"><small>อันดับในสนามสอบ</small><b>' + esc(R.rank) + (R.rankOf ? '<span>จาก ' + esc(R.rankOf) + '</span>' : '') + '</b>' +
-        (R.top10 ? '<span class="top10">TOP 10 รับเกียรติบัตร</span>' : (R.rankOf ? '<em>จากผู้เข้าสอบ ' + esc(R.rankOf) + ' คน</em>' : '')) + '</div>' : '') +
+        (R.top10 ? '<span class="top10">TOP 10 <span class="nw">รับเกียรติบัตร</span></span>' : (R.rankOf ? '<em>จากผู้เข้าสอบ ' + esc(R.rankOf) + ' คน</em>' : '')) + '</div>' : '') +
       (TS && TS.t != null ? '<div class="rc"><small>T-score คะแนนรวม</small><b>' + f1(TS.t) + '</b><em>' + tLabel(TS.t) + '</em></div>' : '') +
       (TS ? '<div class="rc"><small>เปอร์เซ็นไทล์ (PR)</small><b>' + f1(TS.pr) + '</b><em>ทำได้ดีกว่าผู้เข้าสอบประมาณ ' + Math.round(TS.pr) + ' จาก 100 คน</em></div>' : '') +
       '</div>';
@@ -891,13 +968,13 @@
   function printCard(){
     var d = me; if (!d || !d.seat) return;
     $('examCard').innerHTML = '<div class="ec-bar"><button type="button" class="btn btn-main" id="ecPrint">พิมพ์ / บันทึกเป็น PDF</button><button type="button" class="btn btn-soft" id="ecClose">ปิด</button></div>' +
-      '<div class="ec" role="dialog" aria-label="บัตรประจำตัวผู้เข้าสอบ"><div class="ec-head"><img src="assets/emblem-purple.png" alt=""><div><h2>บัตรประจำตัวผู้เข้าสอบ</h2><div>PROT PRE TEST 2570 โรงเรียนพรตพิทยพยัต</div></div></div>' +
+      '<div class="ec" role="dialog" aria-label="บัตรประจำตัวผู้เข้าสอบ"><div class="ec-head"><img src="assets/emblem-purple.png" alt=""><div><h2>บัตรประจำตัว<span class="nw">ผู้เข้าสอบ</span></h2><div><span class="nw">PROT PRE TEST 2570</span> <span class="nw">โรงเรียนพรตพิทยพยัต</span></div></div></div>' +
       '<dl class="ec-grid"><dt>เลขที่นั่งสอบ</dt><dd class="ec-seat">' + esc(d.seat.seatNo) + '</dd>' +
       '<dt>ชื่อ-นามสกุล</dt><dd>' + esc(d.name) + '</dd><dt>เลขที่สมัคร</dt><dd>' + esc(d.appId) + '</dd>' +
-      '<dt>สนามสอบ</dt><dd>' + esc(d.group) + '</dd><dt>ห้องสอบ</dt><dd>ห้อง ' + esc(d.seat.room) + ' ' + esc(d.seat.building) + '</dd>' +
-      '<dt>วันสอบ</dt><dd>' + esc(d.examDate) + ' ณ ' + esc(d.place) + '</dd></dl>' +
+      '<dt>สนามสอบ</dt><dd>' + esc(fieldName(d)) + ' (ชั้น ' + esc(d.grade) + ')</dd><dt>ห้องสอบ</dt><dd>ห้อง ' + esc(d.seat.room) + ' ' + esc(d.seat.building) + '</dd>' +
+      '<dt>วันสอบ</dt><dd><span class="nw">' + esc(d.examDate) + '</span> <span class="nw">ณ ' + esc(d.place) + '</span></dd></dl>' +
       '<div class="ec-rules">นำบัตรนี้และบัตรประจำตัวประชาชนมาในวันสอบ · มาสายเกิน 15 นาทีไม่มีสิทธิ์สอบในวิชานั้น · ห้ามนำอุปกรณ์สื่อสารเข้าห้องสอบ · ระบายคำตอบด้วยดินสอดำ 2B เท่านั้น</div>' +
-      (d.demo ? '<div class="ec-demo">ตัวอย่างข้อมูลจำลอง ไม่ใช่บัตรเข้าสอบจริง</div>' : '') + '</div>';
+      (d.demo ? '<div class="ec-demo">ตัวอย่างข้อมูลจำลอง <span class="nw">ไม่ใช่บัตรเข้าสอบจริง</span></div>' : '') + '</div>';
     $('examCard').classList.add('open');
     $('ecPrint').onclick = function(){ window.print(); };
     $('ecClose').onclick = function(){ $('examCard').classList.remove('open'); $('examCard').innerHTML = ''; $('printCard').focus(); };
@@ -909,20 +986,20 @@
     var hasStats = !!R.totalStats || R.scores.some(function(s){ return s.stats; });
     var today = new Date().toLocaleDateString('th-TH', { day:'numeric', month:'long', year:'numeric' });
     $('examCard').innerHTML = '<div class="ec-bar"><button type="button" class="btn btn-main" id="ecPrint">พิมพ์ / บันทึกเป็น PDF</button><button type="button" class="btn btn-soft" id="ecClose">ปิด</button></div>' +
-      '<div class="ec" role="dialog" aria-label="ใบแจ้งผลการสอบ"><div class="ec-head"><img src="assets/emblem-purple.png" alt=""><div><h2>ใบแจ้งผลการสอบ</h2><div>PROT PRE TEST 2570 โรงเรียนพรตพิทยพยัต</div></div></div>' +
+      '<div class="ec" role="dialog" aria-label="ใบแจ้งผลการสอบ"><div class="ec-head"><img src="assets/emblem-purple.png" alt=""><div><h2>ใบแจ้งผลการสอบ</h2><div><span class="nw">PROT PRE TEST 2570</span> <span class="nw">โรงเรียนพรตพิทยพยัต</span></div></div></div>' +
       '<dl class="ec-grid"><dt>ชื่อ-นามสกุล</dt><dd>' + esc(d.name) + '</dd><dt>เลขที่สมัคร</dt><dd>' + esc(d.appId) + '</dd>' +
-      '<dt>สนามสอบ</dt><dd>' + esc(d.group) + ' (ชั้น ' + esc(d.grade) + ')</dd>' +
+      '<dt>สนามสอบ</dt><dd>' + esc(fieldName(d)) + ' (ชั้น ' + esc(d.grade) + ')</dd>' +
       (d.seat ? '<dt>เลขที่นั่งสอบ</dt><dd>' + esc(d.seat.seatNo) + ' ห้อง ' + esc(d.seat.room) + '</dd>' : '') +
       '<dt>วันสอบ</dt><dd>' + esc(d.examDate) + '</dd></dl>' +
-      '<table class="ec-tb"><thead><tr><th>วิชา</th><th class="r">คะแนน</th>' + (hasFull ? '<th class="r">เต็ม</th>' : '') +
-        (hasStats ? '<th class="r">ค่าเฉลี่ย</th><th class="r">T-score</th><th class="r">PR</th>' : '') + '</tr></thead><tbody>' +
-      R.scores.map(function(s){ var st = s.stats || {}; return '<tr><td>' + esc(s.subject) + '</td><td class="r">' + esc(s.score) + '</td>' + (hasFull ? '<td class="r">' + esc(s.full || '') + '</td>' : '') +
+      '<div class="ec-tbw"><table class="ec-tb"><thead><tr><th>วิชา</th><th class="r">คะแนน</th>' + (hasFull ? '<th class="r">เต็ม</th>' : '') +
+        (hasStats ? '<th class="r"><span class="lx">ค่า</span>เฉลี่ย</th><th class="r">T<span class="lx">-score</span></th><th class="r">PR</th>' : '') + '</tr></thead><tbody>' +
+      R.scores.map(function(s){ var st = s.stats || {}; return '<tr><td class="sj">' + esc(s.subject) + '</td><td class="r">' + esc(s.score) + '</td>' + (hasFull ? '<td class="r">' + esc(s.full || '') + '</td>' : '') +
         (hasStats ? '<td class="r">' + f1(st.mean) + '</td><td class="r">' + f1(st.t) + '</td><td class="r">' + f1(st.pr) + '</td>' : '') + '</tr>'; }).join('') +
       '<tr class="sum"><td>คะแนนรวม</td><td class="r">' + esc(R.total) + '</td>' + (hasFull ? '<td class="r">' + esc(R.totalFull || '') + '</td>' : '') +
-        (hasStats ? '<td class="r">' + f1(TS.mean) + '</td><td class="r">' + f1(TS.t) + '</td><td class="r">' + f1(TS.pr) + '</td>' : '') + '</tr></tbody></table>' +
-      (R.rank ? '<p class="ec-rank">อันดับในสนามสอบ <b>' + esc(R.rank) + '</b>' + (R.rankOf ? ' จาก ' + esc(R.rankOf) + ' คน' : '') + (R.top10 ? ' TOP 10 รับเกียรติบัตร' : '') + '</p>' : '') +
-      (hasStats ? '<div class="ec-note">T-score: ค่าเฉลี่ยของสนามสอบเท่ากับ 50 เกิน 50 คือสูงกว่าค่าเฉลี่ย · PR (เปอร์เซ็นไทล์): ทำคะแนนได้ดีกว่าผู้เข้าสอบประมาณกี่คนจาก 100 คน · คำนวณจากผู้เข้าสอบสนามเดียวกัน' + (TS ? ' จำนวน ' + esc(TS.n) + ' คน' : '') + '</div>' : '') +
-      (d.demo ? '<div class="ec-demo">ตัวอย่างข้อมูลจำลอง ไม่ใช่ผลสอบจริง</div>' : '') +
+        (hasStats ? '<td class="r">' + f1(TS.mean) + '</td><td class="r">' + f1(TS.t) + '</td><td class="r">' + f1(TS.pr) + '</td>' : '') + '</tr></tbody></table></div>' +
+      (R.rank ? '<p class="ec-rank">อันดับในสนามสอบ <b>' + esc(R.rank) + '</b>' + (R.rankOf ? ' จาก ' + esc(R.rankOf) + ' คน' : '') + (R.top10 ? ' <span class="nw">TOP 10 รับเกียรติบัตร</span>' : '') + '</p>' : '') +
+      (hasStats ? '<div class="ec-note">T-score: ค่าเฉลี่ยของสนามสอบเท่ากับ 50 เกิน 50 คือสูงกว่าค่าเฉลี่ย · PR (เปอร์เซ็นไทล์): ทำคะแนนได้ดีกว่าผู้เข้าสอบประมาณกี่คนจาก 100 คน · คำนวณจากผู้เข้าสอบสนามเดียวกัน' + (TS.n != null ? ' จำนวน ' + esc(TS.n) + ' คน' : '') + '</div>' : '') +
+      (d.demo ? '<div class="ec-demo">ตัวอย่างข้อมูลจำลอง <span class="nw">ไม่ใช่ผลสอบจริง</span></div>' : '') +
       '<div class="ec-rules">พิมพ์จากระบบรับสมัครสอบ PROT PRE TEST 2570 เมื่อวันที่ ' + esc(today) + ' ทีมงานวัดผลและประเมินผล โรงเรียนพรตพิทยพยัต</div></div>';
     $('examCard').classList.add('open');
     $('ecPrint').onclick = function(){ window.print(); };
@@ -933,14 +1010,15 @@
 
   $('lkForm').onsubmit = function(e){
     e.preventDefault();
-    var id = $('lkId').value.trim(), ph = $('lkPhone').value.replace(/\D/g, '');
+    var ar = function(v){ return String(v).replace(/[๐-๙]/g, function(c){ return String(c.charCodeAt(0) - 0x0E50); }); };   // พิมพ์เลขไทยมาก็รับ
+    var id = ar($('lkId').value).trim(), ph = ar($('lkPhone').value).replace(/\D/g, '');
     $('lkErr').textContent = '';
     if (!id) { $('lkErr').textContent = 'กรุณากรอกเลขประจำตัวประชาชน หรือเลขที่สมัคร'; return; }
     if (ph.length < 9) { $('lkErr').textContent = 'กรุณากรอกเบอร์โทรศัพท์ที่ใช้สมัคร'; return; }
     var b = $('lkBtn'); b.disabled = true; b.textContent = 'กำลังตรวจสอบ...';
     call({ action:'login', id:id, phone:ph }).then(function(d){
       b.disabled = false; b.textContent = 'เข้าสู่ระบบ';
-      if (!d.ok) { $('lkErr').textContent = d.error; return; }
+      if (!d || !d.ok) { $('lkErr').textContent = (d && d.error) || 'เข้าสู่ระบบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง'; return; }
       $('lkPhone').value = '';
       render(d);
     }).catch(function(){ b.disabled = false; b.textContent = 'เข้าสู่ระบบ'; $('lkErr').textContent = 'เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่'; });
@@ -998,7 +1076,7 @@
     if (d <= 0) {
       $('cd').style.display = 'none';
       $('cdDone').style.display = 'block';
-      $('cdDone').textContent = now < END ? 'อยู่ระหว่างการสอบ' : 'สอบเสร็จแล้ว รอประกาศผลสอบ';
+      $('cdDone').textContent = now < END ? 'อยู่ระหว่างการสอบ' : (document.body.classList.contains('res-pub') ? 'ประกาศผลสอบแล้ว เข้าสู่ระบบผู้สมัครเพื่อดูผล' : 'สอบเสร็จแล้ว รอประกาศผลสอบ');
       return false;
     }
     var s = Math.floor(d / 1000);
@@ -1066,7 +1144,7 @@
   }
   window.addEventListener('scroll', dockUpd, { passive:true });
   window.addEventListener('resize', dockUpd);
-  if (window.MutationObserver) new MutationObserver(dockUpd).observe(document.body, { attributes:true, attributeFilter:['class'] });
+  if (window.MutationObserver) new MutationObserver(function(){ dockUpd(); if (Date.now() >= EXAM) tick(); }).observe(document.body, { attributes:true, attributeFilter:['class'] });
 })();
 </script>
 </body>
