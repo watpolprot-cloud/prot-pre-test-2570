@@ -11,6 +11,7 @@
  *  1) กันสลิปซ้ำ (1 คน ต่อ 1 สลิป): ไฟล์หรือ QR ซ้ำ → ไม่รับตั้งแต่ตอนส่ง · เลขอ้างอิงธุรกรรมซ้ำ → ให้เจ้าหน้าที่ตรวจ
  *  2) อ่าน QR บนสลิป (อ่านในเบราว์เซอร์ผู้สมัคร) ตรวจโครงสร้างและรหัสตรวจสอบ CRC ของ QR สลิปธนาคารไทย
  *  3) อ่านตัวอักษรบนสลิปด้วย OCR ของ Google Drive (ฟรี) แล้วตรวจ เลขบัญชีผู้รับ ชื่อบัญชี ยอดเงิน วันเวลาโอน
+ *     ปลายทางที่รับ: บัญชีเงินสวัสดิการ (โอนด้วยเลขบัญชี) หรือร้านค้าถุงเงินของโรงเรียน (สแกน QR จ่ายบิล) ดู CONFIG.QR_MERCHANT
  *  4) กระทบยอดกับ "รายการเงินเข้า" ที่เจ้าหน้าที่วางจากรายการเดินบัญชีของโรงเรียน = ขั้นที่ยืนยันได้ว่าเงินเข้าจริง
  *  (ทางเลือก) อ่านสลิปด้วย Claude API ถ้าใส่ ANTHROPIC_API_KEY (มีค่าใช้จ่ายต่อสลิป) ใช้คู่กับ OCR: อ่านส่วนที่ OCR อ่านไม่ได้ และดูร่องรอยการแก้ไขภาพ
  *  หมายเหตุ: การดูภาพสลิปอย่างเดียว (ทั้ง OCR และ AI) พิสูจน์ไม่ได้ 100% ว่าสลิปจริง เพราะสลิปปลอมทำ QR และตัวอักษรเลียนแบบได้
@@ -18,7 +19,7 @@
  * ติดตั้ง: ดู README.md
  */
 
-var VERSION = '2.1.0';
+var VERSION = '2.2.0';
 
 // ======================= ค่าคงที่ของกิจกรรม =======================
 var CONFIG = {
@@ -41,6 +42,14 @@ var CONFIG = {
     accountName: 'เงินสวัสดิการโรงเรียนพรตพิทยพยัต'
   },
   RECEIVER_NAME_KEYWORDS: ['สวัสดิการ', 'พรต'],
+  // ผู้ปกครองที่สแกน QR จ่ายเงิน จะได้สลิปแบบ "จ่ายบิล" เข้าร้านค้าถุงเงิน (กรุงไทย) ของโรงเรียน ไม่แสดงเลขบัญชีสวัสดิการ
+  // การเงินตรวจแล้ว (14 ธ.ค. 2569) ว่าเงินเข้าโรงเรียนจริง เป็นอีกบัญชีหนึ่ง จึงยอมรับปลายทางนี้เหมือนบัญชีสวัสดิการ
+  QR_MERCHANT: {
+    label: 'ถุงเงิน (โรงเรียนพรตพิทยพยัต)',
+    merchantId: '1609940042017435723',
+    merchantName: 'PROTPITTAYAPAYAT',
+    nameKeywords: ['ถุงเงิน', 'พรต']
+  },
   CLAUDE_MODEL: 'claude-opus-5-5',
   SLIP_FOLDER_NAME: 'PreProtTest2570-สลิปโอนเงิน (ห้ามแชร์)'
 };
@@ -468,17 +477,29 @@ function verifySlip_(submissionId) {
 
   // ---- 4) รวมผลจากทั้งสองแหล่ง ----
   var readAny = !!(info || aiInfo);
-  var accountOk = !!((info && info.accountMatched) || (aiInfo && aiInfo.accountMatched));
+  var M = CONFIG.QR_MERCHANT;
+  var bankOk = !!((info && info.accountMatched) || (aiInfo && aiInfo.accountMatched));
+  var merchantOk = !bankOk && !!((info && info.merchantMatched) || (aiInfo && aiInfo.merchantMatched));
+  var merchantNameSeen = !!((info && info.merchantNameSeen) || (aiInfo && aiInfo.merchantNameSeen));
+  var accountOk = bankOk || merchantOk;
   var nameOk = !!((info && info.nameMatched) || (aiInfo && aiInfo.nameMatched));
   var amountsSeen = [];
   if (info) info.amounts.forEach(function (x) { amountsSeen.push(x); });
   if (aiInfo && aiInfo.amount !== null && amountsSeen.indexOf(aiInfo.amount) < 0) amountsSeen.push(aiInfo.amount);
   var amountOk = !!((info && info.amountMatched) || (aiInfo && aiInfo.amountMatched));
-  upd['เลขบัญชีผู้รับ'] = (info && info.accountShown) || (aiInfo && aiInfo.accountShown) || '';
-  upd['ชื่อบัญชีผู้รับ'] = nameOk ? 'พบชื่อบัญชีโรงเรียน' : (readAny ? 'ไม่พบชื่อบัญชีโรงเรียนในข้อความ' : '');
+  upd['เลขบัญชีผู้รับ'] = merchantOk ? 'ร้านค้าถุงเงิน ' + M.merchantId
+    : (info && info.accountShown) || (aiInfo && aiInfo.accountShown) || '';
+  upd['ชื่อบัญชีผู้รับ'] = nameOk ? (merchantOk ? 'พบชื่อร้านค้าถุงเงินของโรงเรียน' : 'พบชื่อบัญชีโรงเรียน') : (readAny ? 'ไม่พบชื่อบัญชีโรงเรียนในข้อความ' : '');
   upd['ยอดในสลิป'] = amountsSeen.join(', ');
   if (readAny) {
-    if (!accountOk) problems.push('ไม่พบเลขบัญชีโรงเรียน (' + CONFIG.BANK.accountDisplay + ') ในสลิป');
+    if (!accountOk) {
+      problems.push(merchantNameSeen
+        ? 'พบชื่อร้านถุงเงินของโรงเรียน แต่เลขร้านค้าไม่ตรงกับ ' + M.merchantId + ' หรืออ่านไม่ได้ ให้ดูภาพประกอบ'
+        : 'ไม่พบเลขบัญชีโรงเรียน (' + CONFIG.BANK.accountDisplay + ') หรือเลขร้านค้าถุงเงินของโรงเรียน (' + M.merchantId + ') ในสลิป');
+    } else if (merchantOk) {
+      notes.push('ปลายทางเป็นร้านค้าถุงเงินของโรงเรียน (สแกน QR จ่ายบิล เลขร้าน ' + M.merchantId + ') ยอมรับตามที่การเงินยืนยัน · เงินเข้าอีกบัญชีหนึ่ง ไม่ใช่บัญชีสวัสดิการ ' + CONFIG.BANK.accountDisplay);
+      if (!(info && info.merchantMatched)) notes.push('เลขร้านค้าอ่านได้จาก Claude (OCR อ่านไม่พบ)');
+    }
     else if (!(info && info.accountMatched)) notes.push('เลขบัญชีผู้รับอ่านได้จาก Claude (OCR อ่านไม่พบ)');
     if (!amountOk) {
       if (amountsSeen.length) problems.push('ยอดในสลิป (' + amountsSeen.join(', ') + ' บาท) ไม่ตรงกับยอดที่ต้องชำระ ' + expected + ' บาท');
@@ -595,7 +616,7 @@ function ocrImage_(blob) {
 /** วิเคราะห์ข้อความจากสลิป: เลขบัญชีผู้รับ ชื่อบัญชี ยอดเงิน วันเวลา เลขอ้างอิง */
 function analyzeSlipText_(rawText, expected) {
   var text = toArabicDigits_(String(rawText || ''));
-  var out = { accountMatched: false, accountShown: '', nameMatched: false, amounts: [], amountMatched: false, datetime: null, ref: '' };
+  var out = { accountMatched: false, accountShown: '', merchantMatched: false, merchantNameSeen: false, nameMatched: false, amounts: [], amountMatched: false, datetime: null, ref: '' };
 
   // เลขบัญชี: กลุ่มตัวเลข/ตัว x ที่มีขีดหรือเว้นวรรคคั่น เช่น xxx-x-x3838-x
   var norm = text.replace(/[×]/g, 'x').replace(/[ \t]*[-–][ \t]*/g, '-');
@@ -605,8 +626,9 @@ function analyzeSlipText_(rawText, expected) {
     if ((tok.replace(/[^0-9]/g, '').length >= 4) && accountMatches_(tok)) { out.accountMatched = true; out.accountShown = tok; break; }
   }
 
-  var compact = text.replace(/\s+/g, '');
-  out.nameMatched = CONFIG.RECEIVER_NAME_KEYWORDS.every(function (k) { return compact.indexOf(k) >= 0; });
+  out.merchantMatched = merchantIdIn_(text);
+  out.merchantNameSeen = merchantNameIn_(text);
+  out.nameMatched = receiverNameIn_(text);
 
   // ยอดเงิน: ตัวเลขทศนิยม 2 ตำแหน่ง (ไม่นับ 0.00 = ค่าธรรมเนียม)
   var amtRe = /(\d{1,3}(?:,\d{3})+|\d+)\.(\d{2})(?!\d)/g, a, seen = {};
@@ -622,6 +644,31 @@ function analyzeSlipText_(rawText, expected) {
   var refM = text.match(/(?:เลขที่รายการ|รหัสอ้างอิง|เลขอ้างอิง|หมายเลขอ้างอิง|Ref(?:erence)?\.?\s*(?:No\.?)?|Transaction\s*ID)\s*[:：]?\s*([A-Za-z0-9]{8,})/i);
   if (refM) out.ref = refM[1];
   return out;
+}
+
+/** ตัดช่องว่างและอักขระความกว้างศูนย์ (OCR/AI มักแทรกกลางเลขยาว เช่น "160994004201743 5723") */
+function squeeze_(s) { return String(s || '').replace(/[\s​-‍⁠﻿]+/g, ''); }
+
+/** พบเลขร้านค้าถุงเงินของโรงเรียนในข้อความหรือไม่ (เลขต้องตรงครบทุกหลัก ไม่ติดกับตัวเลขอื่น) */
+function merchantIdIn_(text) {
+  var id = CONFIG.QR_MERCHANT.merchantId;
+  var t = toArabicDigits_(String(text || '')).replace(/(\d)[ \t ​-‍⁠﻿]+(?=\d)/g, '$1');
+  var re = /\d+/g, m;
+  while ((m = re.exec(t)) !== null) if (m[0] === id) return true;
+  return false;
+}
+
+/** พบชื่อร้านค้าถุงเงินของโรงเรียน (ไทยหรืออังกฤษ) ในข้อความหรือไม่ */
+function merchantNameIn_(text) {
+  var M = CONFIG.QR_MERCHANT, compact = squeeze_(text);
+  return compact.toUpperCase().indexOf(M.merchantName) >= 0 ||
+    M.nameKeywords.every(function (k) { return compact.indexOf(k) >= 0; });
+}
+
+/** ชื่อผู้รับเป็นของโรงเรียน: บัญชีเงินสวัสดิการ หรือร้านค้าถุงเงินของโรงเรียน */
+function receiverNameIn_(text) {
+  var compact = squeeze_(text);
+  return CONFIG.RECEIVER_NAME_KEYWORDS.every(function (k) { return compact.indexOf(k) >= 0; }) || merchantNameIn_(text);
 }
 
 /** เทียบเลขบัญชีที่แสดงบนสลิป (อาจปิดบางหลัก) กับเลขบัญชีโรงเรียน */
@@ -793,11 +840,11 @@ function aiReadSlip_(blob, expectedAmount, settings) {
   if (!key) return { skipped: true };
   var prompt = 'ภาพนี้ผู้ปกครองส่งมาเป็นหลักฐานการโอนค่าสมัครสอบ อ่านข้อมูลเฉพาะที่เห็นในภาพ ช่องที่ไม่ปรากฏในภาพให้เป็นข้อความว่าง ""\n' +
     '- receiver_name: ชื่อบัญชีผู้รับเงิน ตามที่แสดง\n' +
-    '- receiver_account_as_shown: เลขบัญชีผู้รับเงินตามที่แสดง คงตัว x หรือเครื่องหมายที่ธนาคารใช้ปิดบางหลักไว้ เช่น xxx-x-x3838-x\n' +
+    '- receiver_account_as_shown: เลขบัญชีผู้รับเงินตามที่แสดง คงตัว x หรือเครื่องหมายที่ธนาคารใช้ปิดบางหลักไว้ เช่น xxx-x-x3838-x ถ้าเป็นสลิปจ่ายบิลหรือสแกน QR ร้านค้าที่ไม่แสดงเลขบัญชี ให้ใส่เลขร้านค้า/รหัสร้านที่แสดงแทน\n' +
     '- amount: จำนวนเงินที่โอน เป็นตัวเลขอารบิก ทศนิยม 2 ตำแหน่ง เช่น 198.00 (ไม่ใช่ค่าธรรมเนียม)\n' +
     '- transfer_datetime: วันเวลาที่โอน รูปแบบ DD/MM/YYYY HH:MM โดย YYYY เป็นปี พ.ศ. 4 หลัก\n' +
     '- reference_no: เลขที่รายการหรือเลขอ้างอิงธุรกรรม\n' +
-    '- is_bank_transfer_slip: เป็นภาพสลิปโอนเงินจากแอปธนาคารหรือไม่\n' +
+    '- is_bank_transfer_slip: เป็นภาพสลิปโอนเงินหรือสลิปจ่ายบิล/สแกน QR จากแอปธนาคารหรือไม่\n' +
     '- signs_of_editing: สิ่งที่ผิดปกติซึ่งอาจเกิดจากการแก้ไขภาพ เช่น ฟอนต์ตัวเลขไม่เหมือนส่วนอื่น ขอบตัวอักษรเบลอเฉพาะจุด แนวตัวอักษรเหลื่อม สีพื้นไม่สม่ำเสมอ ถ้าไม่พบให้เป็นอาร์เรย์ว่าง\n' +
     'ยอดที่ผู้สมัครต้องโอนคือ ' + expectedAmount + ' บาท ให้รายงานตามที่เห็นจริงในภาพ แม้ไม่ตรงกับยอดนี้';
   try {
@@ -813,7 +860,7 @@ function aiReadSlip_(blob, expectedAmount, settings) {
 /** แปลงผลอ่านของ Claude เป็นรูปแบบเดียวกับผล OCR */
 function interpretAiSlip_(d, expected) {
   var acc = String(d.receiver_account_as_shown || '').trim();
-  var name = String(d.receiver_name || '').replace(/\s+/g, '');
+  var name = squeeze_(d.receiver_name);
   var amtText = toArabicDigits_(String(d.amount || '')).replace(/[^\d.]/g, '');
   var amount = amtText ? Number(amtText) : null;
   if (amount !== null && (isNaN(amount) || amount <= 0)) amount = null;
@@ -821,7 +868,9 @@ function interpretAiSlip_(d, expected) {
   return {
     accountShown: acc,
     accountMatched: !!acc && accountMatches_(acc),
-    nameMatched: !!name && CONFIG.RECEIVER_NAME_KEYWORDS.every(function (k) { return name.indexOf(k) >= 0; }),
+    merchantMatched: !!acc && merchantIdIn_(acc),
+    merchantNameSeen: !!name && merchantNameIn_(name),
+    nameMatched: !!name && receiverNameIn_(name),
     amount: amount,
     amountMatched: amount !== null && Math.abs(amount - Number(expected)) < 0.005,
     datetime: dt,
@@ -882,7 +931,7 @@ function setPaymentStatus_(ids, status, note) {
 function menuConfirmPayment() {
   var ui = SpreadsheetApp.getUi(), ids = selectedPaymentIds_();
   var ok = ui.alert('ยืนยันการชำระเงิน ' + ids.length + ' รายการ',
-    'ตรวจกับรายการเงินเข้าบัญชี ' + CONFIG.BANK.accountDisplay + ' แล้วใช่หรือไม่\n' + ids.join(', '), ui.ButtonSet.YES_NO);
+    'ตรวจกับรายการเงินเข้าบัญชี ' + CONFIG.BANK.accountDisplay + ' (หรือรายการของร้านค้าถุงเงิน กรณีสลิปจ่ายบิลเข้าถุงเงิน) แล้วใช่หรือไม่\n' + ids.join(', '), ui.ButtonSet.YES_NO);
   if (ok === ui.Button.YES) setPaymentStatus_(ids, STATUS.CONFIRMED);
 }
 

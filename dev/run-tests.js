@@ -279,5 +279,95 @@ console.log('Claude API (ทางเลือก): จำลองการต�
   });
   t('form shows AI consent flag', () => { assert.equal(A.publicConfig_().aiSlipCheck, true); });
 }
+
+console.log('ถุงเงิน: สลิปจ่ายบิลผ่าน QR ร้านค้าถุงเงินของโรงเรียน (การเงินยืนยัน 14 ธ.ค. 2569)');
+{
+  // ข้อความรูปแบบเดียวกับ OCR สลิป K PLUS "จ่ายบิลสำเร็จ" จริง (ชื่อผู้จ่าย เลขบัญชี เลขที่รายการ เป็นข้อมูลสมมุติ)
+  const tungText = (amount, when, opts = {}) => [
+    '', 'จ่ายบิลสําเร็จ', thaiShort(when) + ' น.', 'ด.ญ. ทดสอบ ก', 'ธ.กสิกรไทย - xxx-x-x1111-x',
+    opts.name || 'ถุงเงิน (โรงเรียนพรตพิทยพยัต)', opts.id || '1609940042017435723', opts.en === undefined ? 'PROTPITTAYAPAYAT' : opts.en,
+    'จํานวน:', amount.toFixed(2) + ' บาท', 'ค่าธรรมเนียม:', '0.00 บาท', 'เลขที่รายการ:', opts.ref || '016344000000APM00001', 'สแกน', 'ตรวจสอบสลิป'
+  ].join('\n');
+  const { ctx: Q, env: QE } = load();
+  t('merchantIdIn_ exact / spaced / zero-width / thai digits', () => {
+    assert(Q.merchantIdIn_('1609940042017435723'));
+    assert(Q.merchantIdIn_('160994004201743572 3'));
+    assert(Q.merchantIdIn_('160994004201743​5723'));
+    assert(Q.merchantIdIn_('ร้าน ๑๖๐๙๙๔๐๐๔๒๐๑๗๔๓๕๗๒๓'));
+  });
+  t('merchantIdIn_ rejects other shop / longer number', () => {
+    assert(!Q.merchantIdIn_('1609940042017435724')); assert(!Q.merchantIdIn_('16099400420174357231')); assert(!Q.merchantIdIn_('609940042017435723'));
+    assert(!Q.merchantIdIn_('')); assert(!Q.accountMatches_('1609940042017435723'));
+  });
+  t('analyzeSlipText_ ถุงเงิน slip', () => {
+    const r = Q.analyzeSlipText_(tungText(99, new Date(2026, 11, 10, 19, 59)), 99);
+    assert(r.merchantMatched, 'merchant'); assert(!r.accountMatched); assert(r.nameMatched, 'name'); assert(r.merchantNameSeen);
+    assert(r.amountMatched, 'amt ' + r.amounts); assert(r.datetime && r.datetime.hasTime); assert.equal(r.ref, '016344000000APM00001');
+  });
+  t('analyzeSlipText_ ถุงเงิน OCR split name + spaced id', () => {
+    const r = Q.analyzeSlipText_(tungText(99, new Date(), { name: '8) ถุงเงิน (โรงเรียนพรตพิทย พยัต)', id: '160994004201743572 3' }), 99);
+    assert(r.merchantMatched); assert(r.nameMatched);
+  });
+  t('welfare-account slip still accepted as before', () => {
+    const r = Q.analyzeSlipText_(ktbSlipText(99, new Date()), 99); assert(r.accountMatched && r.nameMatched && !r.merchantMatched);
+  });
+
+  Q.setup();
+  const sh = QE._sheets['ตั้งค่า']; const setQ = (k, v) => { const r = sh.data.findIndex(x => x[0] === k); sh.data[r][1] = v; };
+  setQ('เปิดรับสมัคร', true);
+  let n = 0;
+  const base = new Date(Date.now() - 3 * 60 * 60 * 1000); base.setSeconds(0, 0);
+  const submitQ = (ocr, qr) => {
+    QE._ocrText = ocr; n++;
+    const r = Q.submitApplication(payload([{ prefix: 'เด็กหญิง', firstName: 'ถุง' + n, lastName: 'ทดสอบ', idCard: validId('8234567890' + String(n).padStart(2, '0')), grade: 'ป.6', school: 'x' }], '0861234567', qr || '', Buffer.from('tung-img-' + n).toString('base64')));
+    const pay = QE._sheets['การชำระเงิน'].data; const hd = pay[0];
+    const row = pay.find(x => x[0] === r.submissionId); return Object.fromEntries(hd.map((h, i) => [h, row[i]]));
+  };
+  const at = k => new Date(base.getTime() + k * 10 * 60000);
+  t('ถุงเงิน slip 99 บาท → รอยืนยันยอดเข้า (SLIP_OK) + หมายเหตุปลายทาง', () => {
+    const p = submitQ(tungText(99, at(1), { ref: '016344000000APM00011' }), slipQr('004', '016344000000APM00011'));
+    assert.equal(p['สถานะ'], Q.STATUS.SLIP_OK, p['รายละเอียดผลตรวจ']);
+    assert(/ร้านค้าถุงเงินของโรงเรียน/.test(p['รายละเอียดผลตรวจ']) && /1609940042017435723/.test(p['รายละเอียดผลตรวจ']), p['รายละเอียดผลตรวจ']);
+    assert(!/ไม่พบ/.test(p['รายละเอียดผลตรวจ']), p['รายละเอียดผลตรวจ']);
+    assert.equal(p['เลขบัญชีผู้รับ'], 'ร้านค้าถุงเงิน 1609940042017435723'); assert.equal(p['ชื่อบัญชีผู้รับ'], 'พบชื่อร้านค้าถุงเงินของโรงเรียน');
+  });
+  t('ถุงเงิน wrong amount → รอตรวจ', () => {
+    const p = submitQ(tungText(198, at(2), { ref: '016344000000APM00012' }));
+    assert.equal(p['สถานะ'], Q.STATUS.NEED_CHECK); assert(/ไม่ตรงกับยอดที่ต้องชำระ 99/.test(p['รายละเอียดผลตรวจ']), p['รายละเอียดผลตรวจ']);
+  });
+  t('ถุงเงิน same transaction ref → duplicate รอตรวจ', () => {
+    const p = submitQ(tungText(99, at(3), { ref: '016344000000APM00011' }));
+    assert.equal(p['สถานะ'], Q.STATUS.NEED_CHECK); assert(/เลขอ้างอิงธุรกรรมซ้ำ/.test(p['รายละเอียดผลตรวจ']), p['รายละเอียดผลตรวจ']);
+  });
+  t('ถุงเงิน name but other shop id → รอตรวจ', () => {
+    const p = submitQ(tungText(99, at(4), { id: '1609940042017499999', ref: '016344000000APM00014' }));
+    assert.equal(p['สถานะ'], Q.STATUS.NEED_CHECK); assert(/เลขร้านค้าไม่ตรงกับ 1609940042017435723/.test(p['รายละเอียดผลตรวจ']), p['รายละเอียดผลตรวจ']);
+  });
+  t('other shop (not school) → รอตรวจ', () => {
+    const p = submitQ(tungText(99, at(5), { name: 'ถุงเงิน (ร้านป้าแดง)', id: '1600000000000000001', en: 'PADANGSHOP', ref: '016344000000APM00015' }));
+    assert.equal(p['สถานะ'], Q.STATUS.NEED_CHECK); assert(/ไม่พบเลขบัญชีโรงเรียน/.test(p['รายละเอียดผลตรวจ']), p['รายละเอียดผลตรวจ']);
+  });
+  t('recheck turns an old รอตรวจ ถุงเงิน row into รอยืนยันยอดเข้า (not ยืนยันแล้ว)', () => {
+    QE._ocrText = tungText(99, at(6), { ref: '016344000000APM00016' });
+    const pay = QE._sheets['การชำระเงิน'].data; const hd = pay[0];
+    const p0 = submitQ(QE._ocrText); const row = pay.findIndex(x => x[0] === p0['เลขที่รายการ']);
+    pay[row][hd.indexOf('สถานะ')] = Q.STATUS.NEED_CHECK; // จำลองแถวเก่าที่ตรวจด้วยกติกาเดิม
+    const out = Q.verifySlip_(p0['เลขที่รายการ']);
+    assert.equal(out.status, Q.STATUS.SLIP_OK); assert.equal(pay[row][hd.indexOf('สถานะ')], Q.STATUS.SLIP_OK); assert.equal(pay[row][hd.indexOf('ผู้ยืนยัน')], '');
+  });
+
+  // Claude อ่านสลิปถุงเงิน (OCR อ่านไม่ได้)
+  Q.PropertiesService.getScriptProperties().setProperty('ANTHROPIC_API_KEY', 'test-key-not-real');
+  const p2 = x => String(x).padStart(2, '0');
+  const w = at(7), whenTxt = p2(w.getDate()) + '/' + p2(w.getMonth() + 1) + '/' + (w.getFullYear() + 543) + ' ' + p2(w.getHours()) + ':' + p2(w.getMinutes());
+  let aiData = null;
+  Q.UrlFetchApp.fetch = () => ({ getResponseCode: () => 200, getContentText: () => JSON.stringify({ model: 'claude-opus-5-5', stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(aiData) }] }) });
+  t('OCR unreadable + Claude reads ถุงเงิน (id with zero-width) → SLIP_OK', () => {
+    aiData = { is_bank_transfer_slip: true, receiver_name: 'ถุงเงิน (โรงเรียนพรตพิทยพยัต)', receiver_account_as_shown: '160994004201743​5723', amount: '99.00', transfer_datetime: whenTxt, reference_no: '016344000000APM00017', signs_of_editing: [] };
+    const p = submitQ('ภาพไม่ชัด');
+    assert.equal(p['สถานะ'], Q.STATUS.SLIP_OK, p['รายละเอียดผลตรวจ']); assert(/เลขร้านค้าอ่านได้จาก Claude/.test(p['รายละเอียดผลตรวจ']), p['รายละเอียดผลตรวจ']);
+    const i = Q.interpretAiSlip_(aiData, 99); assert(i.merchantMatched && i.nameMatched && !i.accountMatched);
+  });
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
