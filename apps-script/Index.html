@@ -55,6 +55,10 @@
   .qr-ok{color:var(--ok);font-weight:600}
   .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400}
   .consent input{width:auto;margin-top:5px}
+  .namechk{display:none;background:#fff4e0;color:#8a4b00;border:1.5px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:15px}
+  .namechk.show{display:block}
+  .namechk p{margin:0 0 6px}
+  .namechk label{margin:0;color:var(--ink)}
   .alert{border-radius:12px;padding:12px 14px;margin-top:12px;display:none}
   .alert.err{display:block;background:#fdecea;color:var(--err)}
   .done{text-align:center}
@@ -201,8 +205,11 @@ var CFG = <?!= JSON.stringify(cfg) ?>;
       '<div class="grid">' +
       '<div><label>คำนำหน้า</label><select name="prefix"><option value="">เลือก</option><option>เด็กชาย</option><option>เด็กหญิง</option><option>นาย</option><option>นางสาว</option></select></div>' +
       '<div><label>ชั้นปัจจุบัน</label><select name="grade">' + gOpts + '</select></div>' +
-      '<div><label>ชื่อ</label><input name="firstName"></div>' +
-      '<div><label>นามสกุล</label><input name="lastName"></div>' +
+      // ช่องชื่อนักเรียนตั้งชื่อ stuA/stuB และปิดเติมอัตโนมัติ เพื่อไม่ให้มือถือเติมชื่อเจ้าของเครื่อง (ผู้ปกครอง) ลงมา (เคส T700104, 19 ธ.ค. 2569)
+      '<div><label>ชื่อนักเรียน (ผู้สมัครสอบ)</label><input name="stuA" autocomplete="off" placeholder="ไม่ต้องใส่คำนำหน้า"></div>' +
+      '<div><label>นามสกุลนักเรียน</label><input name="stuB" autocomplete="off"></div>' +
+      '<div class="full namechk"><p><strong>ชื่อนักเรียนตรงกับชื่อผู้ปกครอง</strong> กรุณาตรวจว่ากรอกชื่อของนักเรียนผู้สมัครสอบ ไม่ใช่ชื่อผู้ปกครอง (โทรศัพท์บางเครื่องเติมชื่อเจ้าของเครื่องให้อัตโนมัติ) หากชื่อถูกต้องแล้ว ให้ทำเครื่องหมายด้านล่าง</p>' +
+      '<label class="consent"><input type="checkbox" name="nameOk"> ยืนยันว่าเป็นชื่อของนักเรียนผู้สมัครสอบ</label></div>' +
       '<div><label>เลขประจำตัวประชาชน 13 หลัก</label><input name="idCard" inputmode="numeric" maxlength="17" placeholder="x-xxxx-xxxxx-xx-x"></div>' +
       '<div><label>โรงเรียนปัจจุบัน</label><input name="school"></div>' +
       '<div class="full hint gnote"></div>' +
@@ -231,6 +238,29 @@ var CFG = <?!= JSON.stringify(cfg) ?>;
       e.target.closest('.student').querySelector('.gnote').textContent = g ? 'กลุ่มสอบ: ' + g.label : '';
     }
   });
+  // ตรวจว่าชื่อนักเรียนซ้ำกับชื่อผู้ปกครองหรือไม่ (ตัดคำนำหน้าและช่องว่างก่อนเทียบ)
+  var PREFIX_RE = /^(เด็กชาย|เด็กหญิง|นางสาว|ด\.\s*ช\.?|ด\.\s*ญ\.?|น\.\s*ส\.?|นาง|นาย|mrs\.?|mr\.?|ms\.?|miss)\s*/i;
+  function bareName(v){ return String(v || '').replace(/[\u200b-\u200d\ufeff]/g, '').trim().toLowerCase().replace(PREFIX_RE, '').trim(); }
+  function sameAsGuardian(el){
+    var stu = bareName(el.querySelector('[name=stuA]').value).replace(/\s+/g, '');
+    var gFirst = bareName($('gName').value).split(/\s+/)[0] || '';
+    return !!stu && stu === gFirst;
+  }
+  function checkName(el){
+    var dup = sameAsGuardian(el), box = el.querySelector('.namechk');
+    box.classList.toggle('show', dup);
+    if (!dup) el.querySelector('[name=nameOk]').checked = false;
+    return dup;
+  }
+  function hideNameChk(el){ el.querySelector('.namechk').classList.remove('show'); el.querySelector('[name=nameOk]').checked = false; }
+  $('students').addEventListener('input', function(e){
+    if (e.target.name === 'stuA') hideNameChk(e.target.closest('.student'));
+  });
+  $('students').addEventListener('change', function(e){
+    if (e.target.name === 'stuA') checkName(e.target.closest('.student'));
+  });
+  $('gName').addEventListener('input', function(){ document.querySelectorAll('.student').forEach(hideNameChk); });
+  $('gName').addEventListener('change', function(){ document.querySelectorAll('.student').forEach(function(el){ if (el.querySelector('[name=stuA]').value.trim()) checkName(el); }); });
   $('addBtn').onclick = addStudent;
   addStudent();
 
@@ -290,9 +320,10 @@ var CFG = <?!= JSON.stringify(cfg) ?>;
     var seen = {};
     document.querySelectorAll('.student').forEach(function(el, k){
       var g = function(n){ return el.querySelector('[name=' + n + ']').value.trim(); };
-      var s = { prefix: g('prefix'), firstName: g('firstName'), lastName: g('lastName'), idCard: g('idCard').replace(/\D/g, ''), grade: g('grade'), school: g('school') };
+      var s = { prefix: g('prefix'), firstName: g('stuA'), lastName: g('stuB'), idCard: g('idCard').replace(/\D/g, ''), grade: g('grade'), school: g('school') };
       var no = SINGLE ? '' : 'ผู้สมัครคนที่ ' + (k + 1) + ': ';
-      if (!s.prefix || !s.firstName || !s.lastName) throw no + 'กรุณากรอกคำนำหน้า ชื่อ และนามสกุล';
+      if (!s.prefix || !s.firstName || !s.lastName) throw no + 'กรุณากรอกคำนำหน้า ชื่อ และนามสกุลของนักเรียน';
+      if (checkName(el) && !el.querySelector('[name=nameOk]').checked) throw no + 'ชื่อนักเรียนตรงกับชื่อผู้ปกครอง กรุณาตรวจชื่อนักเรียนอีกครั้ง หากถูกต้องแล้วให้ทำเครื่องหมายยืนยันใต้ช่องชื่อนักเรียน';
       if (!thaiIdOk(s.idCard)) throw no + 'เลขประจำตัวประชาชนไม่ถูกต้อง';
       if (seen[s.idCard]) throw no + 'เลขประจำตัวประชาชนซ้ำกับคนอื่นในใบสมัครนี้';
       seen[s.idCard] = 1;
@@ -321,7 +352,12 @@ var CFG = <?!= JSON.stringify(cfg) ?>;
   $('form').onsubmit = function(e){
     e.preventDefault();
     $('err').className = 'alert';
-    var p; try { p = collect(); } catch (m) { showErr(m); return; }
+    var p; try { p = collect(); } catch (m) {
+      showErr(m);
+      var nc = String(m).indexOf('ตรงกับชื่อผู้ปกครอง') >= 0 && document.querySelector('.namechk.show [name=nameOk]:not(:checked)');
+      if (nc) nc.closest('.student').scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
     var b = $('submitBtn'); b.disabled = true; b.textContent = 'กำลังส่งและตรวจสลิป... (ประมาณ 10–30 วินาที)';
     var ok = function(r){
       $('form').style.display = 'none';
