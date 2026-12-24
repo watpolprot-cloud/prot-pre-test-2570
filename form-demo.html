@@ -33,6 +33,11 @@
   .full{grid-column:1/-1}
   label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
   label .opt{font-weight:400;color:var(--muted)}
+  label .req{font-weight:600;color:var(--err)}
+  .fielderr{display:none;color:var(--err);font-size:14px;font-weight:600;margin-top:4px}
+  .fielderr.show{display:block}
+  input.bad,input.bad:focus{border-color:var(--err)}
+  .nw{white-space:nowrap}
   input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
   input:focus,select:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px rgba(91,45,142,.15)}
   .student{border:1.5px dashed var(--line);border-radius:14px;padding:14px;margin-bottom:12px;position:relative}
@@ -111,7 +116,7 @@
       <div class="grid">
         <div class="full"><label for="gName">ชื่อ-นามสกุลผู้ปกครอง</label><input id="gName" autocomplete="name" required></div>
         <div><label for="gPhone">เบอร์โทรศัพท์</label><input id="gPhone" inputmode="tel" maxlength="12" placeholder="08xxxxxxxx" required><div class="hint">ใช้เป็นรหัสผ่านเข้าดูสถานะ ที่นั่งสอบ และผลสอบ</div></div>
-        <div><label for="gEmail">อีเมล <span class="opt">(ถ้ามี รับอีเมลยืนยัน)</span></label><input id="gEmail" type="email" inputmode="email"></div>
+        <div><label for="gEmail">อีเมล <span class="req">(จำเป็นต้องกรอก)</span></label><input id="gEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="example@gmail.com" required aria-describedby="gEmailErr gEmailHint"><div id="gEmailErr" class="fielderr" role="alert"></div><div id="gEmailHint" class="hint">เพื่อใช้ในการติดต่อระหว่างโรงเรียนและ<span class="nw">ท่านผู้ปกครอง</span> <span class="nw">เกี่ยวกับการยืนยันการชำระเงิน</span> และการแจ้ง<span class="nw">เลขที่นั่งสอบ</span> <span class="nw">ห้องสอบ</span> <span class="nw">นอกเหนือจากการแจ้งในระบบนี้</span></div></div>
       </div>
     </div>
 
@@ -308,15 +313,30 @@ var CFG = {"eventName":"PROT PRE TEST 2570","subtitle":"ลองสนามจ
     var s = 0; for (var i = 0; i < 12; i++) s += +id[i] * (13 - i);
     return (11 - s % 11) % 10 === +id[12];
   }
+  // อีเมลผู้ปกครอง: บังคับกรอก และไม่รับอักษรไทยปน (ตรวจซ้ำที่ emailProblem_ ใน Code.gs ข้อความต้องตรงกัน)
+  // เบราว์เซอร์แปลงอักษรไทยหลัง @ เป็น xn-- ให้เอง จึงต้องตรวจ xn-- ด้วย
+  function emailProblem(v){
+    if (!v) return 'กรุณากรอกอีเมล (จำเป็นต้องกรอก) เพื่อให้โรงเรียนติดต่อท่านผู้ปกครองได้';
+    if (/[\u0E00-\u0E7F]|xn--/i.test(v)) return 'อีเมลมีอักษรไทยปนอยู่ กรุณากรอกเป็นภาษาอังกฤษ เช่น example@gmail.com';
+    if (!/^[A-Za-z0-9_%+'-]+(\.[A-Za-z0-9_%+'-]+)*@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$/.test(v)) return 'อีเมลไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง เช่น example@gmail.com';
+    return '';
+  }
+  function emailValue(){ return $('gEmail').value.replace(/[\u200b-\u200d\ufeff]/g, '').trim(); }
+  function markEmail(m){ $('gEmailErr').textContent = m; $('gEmailErr').classList.toggle('show', !!m); $('gEmail').classList.toggle('bad', !!m); $('gEmail').setAttribute('aria-invalid', m ? 'true' : 'false'); }
+  $('gEmail').addEventListener('input', function(){ markEmail(''); });
+  $('gEmail').addEventListener('change', function(){ var v = emailValue(); markEmail(v ? emailProblem(v) : ''); });
   function showErr(m){ var e = $('err'); e.className = 'alert err'; e.textContent = m; e.scrollIntoView({behavior:'smooth', block:'center'}); }
 
   function collect(){
     var p = {
-      guardian: { name: $('gName').value.trim(), phone: $('gPhone').value.replace(/\D/g, ''), email: $('gEmail').value.trim() },
+      guardian: { name: $('gName').value.trim(), phone: $('gPhone').value.replace(/\D/g, ''), email: emailValue() },
       students: [], slip: slipData, qrData: qrData, consent: $('consent').checked
     };
     if (!p.guardian.name) throw 'กรุณากรอกชื่อผู้ปกครอง';
     if (!/^0\d{8,9}$/.test(p.guardian.phone)) throw 'กรุณากรอกเบอร์โทรผู้ปกครองให้ถูกต้อง';
+    var mailErr = emailProblem(p.guardian.email);
+    markEmail(mailErr);
+    if (mailErr) throw mailErr;
     var seen = {};
     document.querySelectorAll('.student').forEach(function(el, k){
       var g = function(n){ return el.querySelector('[name=' + n + ']').value.trim(); };
@@ -356,6 +376,7 @@ var CFG = {"eventName":"PROT PRE TEST 2570","subtitle":"ลองสนามจ
       showErr(m);
       var nc = String(m).indexOf('ตรงกับชื่อผู้ปกครอง') >= 0 && document.querySelector('.namechk.show [name=nameOk]:not(:checked)');
       if (nc) nc.closest('.student').scrollIntoView({behavior:'smooth', block:'center'});
+      if (m === $('gEmailErr').textContent) { $('gEmail').focus({preventScroll:true}); $('gEmail').scrollIntoView({behavior:'smooth', block:'center'}); }
       return;
     }
     var b = $('submitBtn'); b.disabled = true; b.textContent = 'กำลังส่งและตรวจสลิป... (ประมาณ 10–30 วินาที)';

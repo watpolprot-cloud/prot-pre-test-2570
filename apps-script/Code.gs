@@ -19,7 +19,7 @@
  * ติดตั้ง: ดู README.md
  */
 
-var VERSION = '2.2.0';
+var VERSION = '2.3.0';
 
 // ======================= ค่าคงที่ของกิจกรรม =======================
 var CONFIG = {
@@ -390,7 +390,8 @@ function validatePayload_(p) {
   var guardian = { name: clean_(g.name, 120), phone: String(g.phone || '').replace(/\D/g, ''), email: clean_(g.email, 120) };
   if (!guardian.name) throw new Error('กรุณากรอกชื่อผู้ปกครอง');
   if (!/^0\d{8,9}$/.test(guardian.phone)) throw new Error('เบอร์โทรศัพท์ไม่ถูกต้อง');
-  if (guardian.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guardian.email)) throw new Error('อีเมลไม่ถูกต้อง');
+  var mailErr = emailProblem_(guardian.email);
+  if (mailErr) throw new Error(mailErr);
 
   var list = Array.isArray(p.students) ? p.students : [];
   var max = CONFIG.MAX_STUDENTS_PER_SLIP;
@@ -421,6 +422,14 @@ function validatePayload_(p) {
   if (!slip.base64 || ['image/jpeg', 'image/png'].indexOf(slip.mimeType) < 0) throw new Error('กรุณาแนบสลิปเป็นไฟล์ภาพ JPG หรือ PNG');
   if (slip.base64.length > 8 * 1024 * 1024) throw new Error('ไฟล์สลิปใหญ่เกินไป');
   return { guardian: guardian, students: students, slip: slip, qrData: clean_(p.qrData, 600) };
+}
+
+/** อีเมลผู้ปกครอง: บังคับกรอก และไม่รับอักษรไทยปน คืนข้อความแจ้งเตือน หรือ '' ถ้าถูกต้อง (ตรงกับ emailProblem ใน Index.html) */
+function emailProblem_(v) {
+  if (!v) return 'กรุณากรอกอีเมล (จำเป็นต้องกรอก) เพื่อให้โรงเรียนติดต่อท่านผู้ปกครองได้';
+  if (/[\u0E00-\u0E7F]|xn--/i.test(v)) return 'อีเมลมีอักษรไทยปนอยู่ กรุณากรอกเป็นภาษาอังกฤษ เช่น example@gmail.com';
+  if (!/^[A-Za-z0-9_%+'-]+(\.[A-Za-z0-9_%+'-]+)*@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$/.test(v)) return 'อีเมลไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง เช่น example@gmail.com';
+  return '';
 }
 
 // ======================= ตรวจสลิป =======================

@@ -60,6 +60,18 @@ const setSetting = (k, v) => { const sh = sheet('ตั้งค่า'); const 
 const rowsOf = n => { const d = sheet(n).data; return d.slice(1).map(r => Object.fromEntries(d[0].map((h, i) => [h, r[i]]))); };
 t('setup creates tabs', () => { G.setup(); ['ผู้สมัคร', 'การชำระเงิน', 'รายการเงินเข้า', 'ห้องสอบ', 'ผลสอบ', 'กำหนดการ', 'ตารางเวลาวันสอบ', 'ตั้งค่า'].forEach(n => assert(sheet(n), n)); assert.equal(rowsOf('ห้องสอบ').length, 15); });
 t('closed registration rejects', () => { assert.throws(() => G.submitApplication(payload([], '0812345678', '')), /ไม่อยู่ในช่วง/); });
+const goodStudent = [{ prefix: 'เด็กหญิง', firstName: 'ก', lastName: 'ทดสอบ', idCard: ID1, grade: 'ป.6', school: 'รร.ก' }];
+const withEmail = email => { const p = payload(goodStudent, '0812345678', ''); if (email === undefined) delete p.guardian.email; else p.guardian.email = email; return p; };
+t('email required (empty / missing / spaces)', () => { ['', '   ', undefined, null].forEach(e => assert.throws(() => G.validatePayload_(withEmail(e)), /กรุณากรอกอีเมล/, String(e))); });
+t('email with Thai characters rejected', () => { ['กparent@gmail.com', 'parent@gmail.comา', 'parent@xn--gmail-abc.com'].forEach(e => assert.throws(() => G.validatePayload_(withEmail(e)), /อักษรไทยปน/, e)); });
+t('email malformed rejected', () => { ['parent', 'parent@', 'parent@gmail', '@gmail.com', 'pa rent@gmail.com', 'parent@@gmail.com', 'parent..a@gmail.com', 'parent@gmail..com', 'parent@gmail.com,', '0812345678'].forEach(e => assert.throws(() => G.validatePayload_(withEmail(e)), /อีเมลไม่ถูกต้อง/, e)); });
+t('email valid accepted', () => { ['parent@gmail.com', ' Parent.Name+1@hotmail.co.th ', 'p_a-r@prot.ac.th', 'a@icloud.com'].forEach(e => assert.equal(G.validatePayload_(withEmail(e)).guardian.email, e.trim())); });
+t('email rules and messages match Index.html', () => {
+  const html = fs.readFileSync(__dirname + '/../apps-script/Index.html', 'utf8');
+  const body = s => s.slice(s.indexOf('{') + 1).split('\n').map(x => x.trim()).filter(Boolean).slice(0, 4).join('\n');
+  const front = html.slice(html.indexOf('function emailProblem(')), back = SRC.slice(SRC.indexOf('function emailProblem_('));
+  assert.equal(body(front), body(back));
+});
 let r1;
 t('submit 1 student → SLIP_OK', () => {
   setSetting('เปิดรับสมัคร', true);
